@@ -559,6 +559,152 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
 .avatar-big.celebrate .arm-l{animation:armWave .24s ease-in-out -0.12s 4 reverse}
 @keyframes hostCelebrate{0%{transform:translateY(18px) scale(.85);opacity:0}35%{opacity:1;transform:translateY(-20px) rotate(-5deg) scale(1.08)}55%{transform:translateY(0) scale(.96,1.05)}75%{transform:translateY(-12px) rotate(4deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.avatar-big,.avatar-big svg,.avatar-big *,.msg-avatar *{animation:none!important}}
+
+/* ===== Benny, fully alive: 3D tilt, squash and stretch, moods, dance,
+        thinking, listening, drag-and-spring, particles, idle life ===== */
+.avatar-stage{perspective:900px;overflow:hidden;position:relative}
+.avatar-big{position:relative;transform-style:preserve-3d;will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none;
+ transform:translate(var(--drift-x,0px),var(--drift-y,0px)) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(var(--host-scale,1));
+ transition:transform .28s cubic-bezier(.2,1.4,.4,1)}
+.avatar-big.dragging{transition:none;cursor:grabbing!important}
+.avatar-big:after{content:"";position:absolute;left:14%;right:14%;bottom:-4px;height:16px;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(0,0,0,.38),transparent 68%);z-index:-1;animation:shadowBreathe 3s ease-in-out infinite}
+@keyframes shadowBreathe{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.82);opacity:.6}}
+.avatar-big svg{transform-origin:50% 88%}
+@keyframes foodBob{0%,100%{transform:translateY(0) rotate(calc(var(--lean,0deg) - 1.4deg)) scale(1.012,.988)}
+ 30%{transform:translateY(-5px) rotate(var(--lean,0deg)) scale(.995,1.012)}
+ 55%{transform:translateY(-10px) rotate(calc(var(--lean,0deg) + 1.4deg)) scale(.988,1.018)}
+ 78%{transform:translateY(-3px) rotate(var(--lean,0deg)) scale(1.006,.996)}}
+.avatar-big .brow{transform-box:fill-box;transform-origin:center;transition:transform .2s ease}
+.avatar-big .cheek{transition:opacity .25s ease}
+.avatar-big .mouth{transition:transform .15s ease}
+/* Talking: real mouth shapes, gesturing arms, bouncing brows */
+.avatar-big.talking svg{animation:foodTalk .5s ease-in-out infinite}
+@keyframes foodTalk{0%,100%{transform:translateY(0) rotate(-1deg) scale(1.01,.99)}35%{transform:translateY(-7px) rotate(1.2deg) scale(.99,1.02)}65%{transform:translateY(-2px) rotate(.4deg) scale(1.004,1)}}
+.avatar-big.talking .mouth{animation:mouthTalk .46s ease-in-out infinite}
+@keyframes mouthTalk{0%{transform:scale(.82,.35)}22%{transform:scale(1.05,1.35)}45%{transform:scale(.7,.9)}68%{transform:scale(1.12,1.1)}86%{transform:scale(.9,.45)}100%{transform:scale(.82,.35)}}
+.avatar-big.talking .brow-l{animation:browTalk .92s ease-in-out infinite}
+.avatar-big.talking .brow-r{animation:browTalk .92s ease-in-out -.46s infinite}
+@keyframes browTalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+.avatar-big.talking .arm-l{animation:armTalkL .5s ease-in-out infinite}
+@keyframes armTalkL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(14deg)}}
+/* Listening while you type: leans in, eyes on the keyboard, little nods */
+.avatar-big.listening svg{animation:hostListen 1.15s ease-in-out infinite}
+@keyframes hostListen{0%,100%{transform:translateY(2px) rotate(2deg) scale(1.02,.99)}50%{transform:translateY(7px) rotate(3.5deg) scale(1.03,.985)}}
+.avatar-big.listening .pupils{transform:translate(3px,4.5px)}
+.avatar-big.listening .brow{transform:translateY(-2px)}
+.avatar-big.listening .mouth{transform:scale(.55,.7)}
+.avatar-big.nod{animation:hostNod .34s ease-in-out}
+@keyframes hostNod{0%,100%{margin-top:0}45%{margin-top:7px}}
+/* Thinking: eyes up, one arm scratching, slow sway */
+.avatar-big.thinking svg{animation:hostThink 1.3s ease-in-out infinite}
+@keyframes hostThink{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-4px)}}
+.avatar-big.thinking .pupils{transform:translate(4px,-4px)}
+.avatar-big.thinking .mouth{transform:scale(.45,.55) translateX(4px)}
+.avatar-big.thinking .brow-l{transform:translateY(2px) rotate(9deg)}
+.avatar-big.thinking .brow-r{transform:translateY(-4px) rotate(-6deg)}
+.avatar-big.thinking .arm-r{animation:armScratch .42s ease-in-out infinite}
+@keyframes armScratch{0%,100%{transform:rotate(-46deg)}50%{transform:rotate(-58deg)}}
+/* Surprised / delighted by a cuisine */
+.avatar-big.surprised{animation:hostSurprise .7s cubic-bezier(.2,1.9,.4,1)}
+@keyframes hostSurprise{0%{transform:scale(.94,1.06)}35%{transform:translateY(-22px) scale(1.09,.93) rotate(-3deg)}65%{transform:translateY(3px) scale(.96,1.05)}100%{transform:translate(var(--drift-x,0px),var(--drift-y,0px))}}
+.avatar-big.surprised .brow{transform:translateY(-6px)}
+.avatar-big.surprised .mouth{transform:scale(.62,1.5)}
+.avatar-big.surprised .cheek{opacity:1}
+.avatar-big.surprised .arm-r,.avatar-big.surprised .arm-l{animation:armWave .2s ease-in-out 3}
+/* Dance, spin, stretch, wink — click tricks and idle life */
+.avatar-big.dance{animation:hostDance 1.5s ease-in-out}
+@keyframes hostDance{0%,100%{transform:none}12%{transform:translate(-10px,-14px) rotate(-8deg) scale(1.05,.95)}
+ 25%{transform:translate(0,2px) scale(.95,1.06)}38%{transform:translate(11px,-15px) rotate(8deg) scale(1.05,.95)}
+ 50%{transform:translate(0,2px) scale(.95,1.06)}63%{transform:translate(-9px,-18px) rotate(-6deg)}
+ 76%{transform:translate(9px,-6px) rotate(6deg)}88%{transform:translateY(-12px) scale(1.04,.97)}}
+.avatar-big.dance .arm-r{animation:armWave .19s ease-in-out 7}
+.avatar-big.dance .arm-l{animation:armWave .19s ease-in-out -.09s 7 reverse}
+.avatar-big.spin{animation:hostSpin .95s cubic-bezier(.3,1.4,.4,1)}
+@keyframes hostSpin{0%{transform:rotateY(0)}35%{transform:translateY(-26px) rotateY(200deg) scale(1.06)}
+ 70%{transform:translateY(-8px) rotateY(360deg) scale(.97,1.04)}100%{transform:rotateY(360deg)}}
+.avatar-big.stretch{animation:hostStretch 1.6s ease-in-out}
+@keyframes hostStretch{0%,100%{transform:none}35%{transform:translateY(-6px) scale(.93,1.12) rotate(-2deg)}
+ 60%{transform:translateY(-6px) scale(.93,1.12) rotate(2.5deg)}82%{transform:scale(1.05,.94)}}
+.avatar-big.stretch .mouth{transform:scale(.7,1.7)}
+.avatar-big.stretch .arm-r{transform:rotate(-52deg)}
+.avatar-big.wink .eye-r{transform:scaleY(.08)}
+.avatar-big .eye-l,.avatar-big .eye-r{transform-box:fill-box;transform-origin:center;transition:transform .12s ease}
+.avatar-big.look-around .pupils{animation:lookAround 1.8s ease-in-out}
+@keyframes lookAround{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,-1px)}45%{transform:translate(5px,-2px)}70%{transform:translate(3px,3px)}85%{transform:translate(-3px,2px)}}
+/* Thought bubble + particle bursts */
+.host-thought{position:absolute;top:6px;right:2px;z-index:5;min-width:38px;padding:6px 10px;border-radius:999px;
+ background:#fff;color:#10233c;font-weight:800;font-size:.8rem;line-height:1;text-align:center;pointer-events:none;
+ opacity:0;transform:translateY(8px) scale(.6) rotate(6deg);transition:all .28s cubic-bezier(.2,1.7,.4,1);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.host-thought:after{content:"";position:absolute;left:8px;bottom:-6px;width:10px;height:10px;border-radius:50%;background:#fff}
+.host-thought.on{opacity:1;transform:none}
+.avatar-particles{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible}
+.avatar-particles i{position:absolute;left:50%;top:46%;width:9px;height:9px;border-radius:50%;
+ background:var(--p,#8ed3dd);animation:particleFly .95s cubic-bezier(.15,.8,.35,1) forwards}
+.avatar-particles i:nth-child(3n){border-radius:2px}
+@keyframes particleFly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
+ 70%{opacity:1}100%{transform:translate(calc(-50% + var(--px)),calc(-50% + var(--py))) rotate(var(--pr)) scale(1);opacity:0}}
+.avatar-hint{color:#8fa9c6;font-size:.7rem;font-family:"JetBrains Mono",monospace;letter-spacing:.04em;margin:10px 0 0}
+@media(max-width:760px){.avatar-hint{display:none}.host-thought{top:-2px;right:-8px}}
+@media (prefers-reduced-motion:reduce){.avatar-big,.avatar-big *,.avatar-particles i{animation:none!important;transition:none!important}.avatar-particles{display:none}}
+
+/* ===== Mobile / iOS Safari layer only — desktop is untouched ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (hover:none) and (pointer:coarse){
+  button,a,input,.node,.chat-chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .avatar-big{touch-action:none}
+  .btn:active,.chat-chip:active,.filter:active,.node:active{transform:scale(.97)}
+  figure:hover,.panel:hover{transform:none}
+}
+@media(max-width:760px){
+  body{overflow-x:hidden}
+  section{scroll-margin-top:24px}
+  nav{position:static}
+  nav .in{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 12px;gap:2px}
+  nav a{justify-content:center;text-align:center}
+  #appearanceBtn{min-height:48px;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));padding:10px 16px}
+  #appearancePanel{top:calc(max(10px,env(safe-area-inset-top,0px)) + 56px);max-height:calc(100dvh - 84px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .mode-row button{min-height:48px}
+  .swatch{min-height:64px}
+  .swatch i{width:44px;height:44px}
+  nav a{min-height:48px;padding-top:12px;padding-bottom:12px}
+  .btn{min-height:52px;padding:12px 20px}
+  .hero .actions .btn{flex:1 1 auto}
+  .filter{min-height:48px;padding:10px 17px}
+  .node{min-height:44px;padding:9px 11px}
+  .node.center{min-height:72px}
+  .diagram-btn{min-height:48px}
+  .box-controls button{min-height:48px;padding:10px 15px}
+  #box .scroll{-webkit-overflow-scrolling:touch}
+  #topBtn{min-height:52px;padding:12px 18px;right:max(14px,env(safe-area-inset-right,0px))}
+  .contact .btn{flex:1 1 auto}
+  /* Chat built for thumbs and the on-screen keyboard */
+  .avatar-stage{gap:14px;padding:16px 18px}
+  .avatar-big{width:98px;height:98px}
+  .avatar-hint{display:block;margin-top:6px}
+  #chatLog{height:min(420px,56dvh);-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+  .bubble{font-size:1rem;line-height:1.55}
+  .chat-chip{min-height:48px;padding:11px 17px;font-size:.92rem}
+  .chat-restart{min-height:44px;padding:10px 4px;font-size:.86rem}
+  .chat-form{position:sticky;bottom:0;z-index:6;gap:8px;
+    background:hsla(var(--hue),58%,10%,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #chatInput{min-height:54px;font-size:16px;padding:13px 18px}
+  .chat-send{min-height:54px;padding:12px 20px}
+  .result-card a{display:inline-flex;align-items:center;min-height:44px}
+  /* Keyboard open: Benny shrinks, the conversation stays visible */
+  .api-shell.keyboard-open .avatar-stage{padding:8px 16px}
+  .api-shell.keyboard-open .avatar-big{width:58px;height:58px}
+  .api-shell.keyboard-open .avatar-role,.api-shell.keyboard-open .avatar-dots,.api-shell.keyboard-open .avatar-hint,.api-shell.keyboard-open .chat-note{display:none}
+  .api-shell.keyboard-open #chatLog{height:calc(var(--vvh,100dvh) * .36);min-height:150px}
+  .api-shell.keyboard-open .chat-chips{padding-top:4px;padding-bottom:6px}
+}
+@media(max-width:380px){
+  .hero-in,.wrap,.proof{padding-left:16px;padding-right:16px}
+  .chat-send{padding:12px 16px}
+  #chatInput{padding-left:15px;padding-right:12px}
+  .avatar-big{width:86px;height:86px}
+}
 </style>
 </head>
 <body>
@@ -693,10 +839,10 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
 <section id="api">
   <div class="section-head">
     <h2>In Dallas&ndash;Fort Worth tonight? Tell the food you&rsquo;re hungry.</h2>
-    <p class="sub">No requests to write and no JSON to decode. Chat with a rotating cast of talking food, answer a few easy questions about tonight, and get a best match from small local restaurant chains around DFW &mdash; no national chains. Restaurant details were checked December 14, 2026; hours, menus, and takeout or delivery options change, so confirm with the restaurant before you head out.</p>
+    <p class="sub">Benny and his friends have one job: end the &ldquo;I don&rsquo;t know, what do <em>you</em> want?&rdquo; conversation. Tell them a country, a dish, or just that you&rsquo;re hungry &mdash; wherever in the world your taste comes from, they&rsquo;ll ask a few easy questions and point you to a real local spot around Dallas&ndash;Fort Worth, never a national chain. Spots checked in December 2026; menus and hours can change, so give the restaurant a quick check before you head out.</p>
   </div>
   <div class="api-shell">
-    <div class="chat-top"><b>The DFW Dinner Chat</b><span>SMALL LOCAL CHAINS ONLY &middot; DALLAS&ndash;FORT WORTH</span></div>
+    <div class="chat-top"><b>The DFW Dinner Chat</b><span>REAL LOCAL SPOTS &middot; NO NATIONAL CHAINS &middot; DALLAS&ndash;FORT WORTH</span></div>
     <div class="chat-grid">
       <div class="avatar-stage">
         <div class="avatar-big" id="avatarBig" aria-hidden="true"></div>
@@ -704,6 +850,7 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
           <p class="avatar-name" id="avatarName">Benny the Burger</p>
           <p class="avatar-role" id="avatarRole">Your first host. His friends will take turns asking the questions.</p>
           <div class="avatar-dots" id="avatarDots" aria-hidden="true"></div>
+          <p class="avatar-hint">drag him &middot; click for a trick</p>
         </div>
       </div>
       <div class="chat-main">
@@ -713,10 +860,10 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
         <button class="chat-restart" id="chatRestart" type="button">Start over</button>
         <form class="chat-form" id="chatForm">
           <label for="chatInput" style="position:absolute;left:-9999px">Type your answer</label>
-          <input id="chatInput" type="text" placeholder="Type here — try &ldquo;I&rsquo;m just hungry&rdquo;" autocomplete="off">
+          <input id="chatInput" type="text" placeholder="Try &ldquo;Turkish, spicy, in Dallas&rdquo; or any country or dish" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" inputmode="text">
           <button class="chat-send" type="submit">Send</button>
         </form>
-        <p class="chat-note">Tap a quick answer or type in your own words. Behind the chat, a DFW dinner API does the matching for you.</p>
+        <p class="chat-note">Tap an answer, or type like you talk: &ldquo;Spicy Nigerian in Dallas, sit in, with friends.&rdquo; Benny is listening &mdash; to every culture, not just the usual suspects.</p>
       </div>
     </div>
     <div class="api-mcp">
@@ -757,7 +904,7 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
     <div class="when">Aug 2026 — Nov 2026</div>
     <div><h3>Helpdesk Support, Level II</h3><p class="org">Communities Foundation of Texas</p>
     <ul>
-      <li>Deliver Level II technical support in person, remotely, and across ticketing, phone, email, and Microsoft Teams for Windows 11, Microsoft 365, VPN, wireless, printing, and AV setups.</li>
+      <li>Deliver Level II technical support in person, remotely, and across ticketing, phone, email, and Microsoft Teams for Windows 11, Microsoft 365, FortiClient VPN, printing, and AV setups.</li>
       <li>Administer user accounts, groups, licensing, single sign-on, multifactor authentication, and access permissions in Microsoft Entra ID while executing timely onboarding, job-change, and offboarding workflows.</li>
       <li>Support device enrollment, configuration, patching, compliance, and endpoint management through Microsoft Intune while tracking hardware, software, and inventory records.</li>
       <li>Log clear diagnostic notes, follow change-management practices, write runbooks and knowledge articles, and spot recurring ticket patterns to improve support workflows.</li>
@@ -973,7 +1120,7 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
   );
 
 
-  /* DFW Dinner Chat: a friendly chatbot over a curated dinner API dataset.
+  /* DFW Dinner Chat: a friendly chatbot over a curated local dinner set.
      Small local chains in Dallas-Fort Worth only, checked December 14, 2026.
      The chat only matches on what the set actually knows (cuisine, cities,
      and the dishes in each idea). Sit-in / takeout / delivery is asked as a
@@ -1006,20 +1153,110 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
      good_for:["family dinner","comfort food","groups"],website:"https://babeschicken.com/"},
     {id:"hg-sply-co",name:"HG Sply Co.",cuisine:"New American",dfw_cities:["Dallas","Fort Worth","Trophy Club"],
      tonight_idea:"A lighter evening on the patio or rooftop \u2014 cashew queso, bowls, and pasture-raised proteins.",
-     good_for:["patio","lighter dinner","date night"],website:"https://www.hgsplyco.com/locations"}
+     good_for:["patio","lighter dinner","date night"],website:"https://www.hgsplyco.com/locations"},
+    {id:"lolas",name:"Lola's Restaurant and Lounge",cuisine:"Nigerian",dfw_cities:["Irving"],
+     tonight_idea:"Nigerian cooking in Irving \u2014 suya, jollof rice, fried plantain (dodo), meat pie, and goat meat pepper soup.",
+     good_for:["Nigerian craving","groups"],website:"https://www.lolasafricanrestaurant.com/"},
+    {id:"arona",name:"Arona Food Place",cuisine:"Nigerian",dfw_cities:["Plano"],
+     tonight_idea:"Authentic Nigerian in Plano \u2014 egusi soup, jollof rice, pounded yam, amala, and fried rice.",
+     good_for:["Nigerian craving","comfort food"],website:"https://aronafoodplace.com/"},
+    {id:"kemis",name:"Kemi's Kitchen",cuisine:"West African",dfw_cities:["Grand Prairie"],
+     tonight_idea:"Jollof rice, fufu, egusi soup, fried plantain, and moi moi in Grand Prairie.",
+     good_for:["West African craving","comfort food"],website:"https://kemisafricankitchen.com/"},
+    {id:"african-village",name:"African Village Restaurant",cuisine:"Pan-African",dfw_cities:["Irving"],
+     tonight_idea:"An Irving institution cooking across the continent \u2014 jollof and fufu from the west, ugali and chapati from the east, couscous from the north, plus grilled fish.",
+     good_for:["groups","something different"],website:"http://www.africanvillagerestaurant.com"},
+    {id:"chefika",name:"Chefika",cuisine:"Turkish",dfw_cities:["Dallas"],
+     tonight_idea:"Turkish in Dallas \u2014 Adana kebab, a mixed grill, lamb shank, pa\u00e7anga b\u00f6rek, and k\u00fcnefe to finish.",
+     good_for:["date night","patio","Turkish craving"],website:"https://www.chefikadallas.com/"},
+    {id:"istanbul-southlake",name:"Istanbul Cuisine",cuisine:"Turkish and Greek",dfw_cities:["Southlake"],
+     tonight_idea:"Turkish and Greek in Southlake \u2014 Iskender kebab, dolma, baklava, and Turkish tea or coffee.",
+     good_for:["family dinner","Turkish craving"],website:"https://www.istanbulcuisinesouthlake.com/"},
+    {id:"selda",name:"Selda Mediterranean",cuisine:"Turkish and Mediterranean",dfw_cities:["Dallas"],
+     tonight_idea:"Turkish-Mediterranean tapas in Dallas \u2014 lahmacun, lamb chops, chicken shish, hummus, and k\u00fcnefe, with a patio.",
+     good_for:["patio","date night","groups"],website:"https://www.seldadallas.com/"},
+    {id:"queen-sheba",name:"The Queen of Sheba Restaurant",cuisine:"Ethiopian",dfw_cities:["Addison"],
+     tonight_idea:"Family-owned Ethiopian in Addison \u2014 a shared platter on injera, tibs, and a wide vegetarian and vegan selection.",
+     good_for:["groups","vegetarian options","something different"],website:"https://www.thequeensheba.com/"},
+    {id:"urban-tadka",name:"Urban Tadka",cuisine:"North Indian",dfw_cities:["Irving"],
+     tonight_idea:"Punjabi cooking in Irving \u2014 lamb curry, paneer tikka, dal makhni, samosas, and naan.",
+     good_for:["Indian craving","groups","vegetarian options"],website:"http://www.urbantadkadallas.com/"},
+    {id:"momo-spot",name:"MoMo Spot",cuisine:"Nepalese and Newari",dfw_cities:["Irving"],
+     tonight_idea:"Nepalese and Newari in Irving \u2014 momo steamed, fried, or in jhol soup with house achar, plus traditional khaja sets.",
+     good_for:["dumplings","something different"],website:"https://momospots.com/"},
+    {id:"jeng-chi",name:"Jeng Chi Restaurant",cuisine:"Chinese and Taiwanese",dfw_cities:["Richardson"],
+     tonight_idea:"A Richardson Chinatown favorite since 1990 \u2014 handmade soup dumplings, wontons in spicy sauce, and beef noodle soup.",
+     good_for:["dumplings","groups","comfort food"],website:"http://jengchirestaurant.com/"},
+    {id:"sura",name:"Sura Korean Bistro",cuisine:"Korean",dfw_cities:["Dallas"],
+     tonight_idea:"Korean barbecue in Dallas \u2014 grill brisket, pork belly, short ribs, and bulgogi at the table, surrounded by banchan.",
+     good_for:["groups","Korean barbecue"],website:"https://www.surakoreanbbqdallas.com/"},
+    {id:"ramen-hakata",name:"Ramen Hakata",cuisine:"Japanese ramen",dfw_cities:["Lewisville"],
+     tonight_idea:"Hakata-style ramen in Lewisville \u2014 tonkotsu, miso, shoyu, garlic, or spicy miso, with gyoza on the side.",
+     good_for:["soup","comfort food","casual night out"],website:"http://www.ramenhakata.com/"},
+    {id:"inihaw",name:"Inihaw Avenue Filipino Kitchen",cuisine:"Filipino",dfw_cities:["Irving"],
+     tonight_idea:"Filipino grill cooking in Irving \u2014 crispy pork sisig, lechon kawali, lumpiang shanghai, grilled squid, and halo-halo.",
+     good_for:["Filipino craving","groups"],website:"http://inihawavenue.com/"},
+    {id:"cafe-filipino",name:"Cafe Filipino",cuisine:"Filipino",dfw_cities:["Hurst"],
+     tonight_idea:"Home-style Filipino in Hurst \u2014 crispy pata, lumpia, adobo, and halo-halo.",
+     good_for:["Filipino craving","comfort food"],website:"https://cafefilipino.com/"},
+    {id:"lucia",name:"Lucia",cuisine:"Italian",dfw_cities:["Dallas"],
+     tonight_idea:"A small Bishop Arts dining room built on house-cured salumi, handmade pasta, and bread baked in house. The menu moves with the kitchen, so check booking first.",
+     good_for:["date night","special occasion"],website:"https://www.luciadallas.com/"},
+    {id:"fadis",name:"Fadi's Mediterranean Grill",cuisine:"Lebanese and Mediterranean",dfw_cities:["Dallas"],
+     tonight_idea:"Family recipes, cafeteria style in Dallas \u2014 chicken kabob, falafel, hummus, roasted cauliflower, and generous salads.",
+     good_for:["groups","vegetarian options","casual night out"],website:"http://www.fadiscuisine.com/"},
+    {id:"sahara",name:"Sahara Restaurant",cuisine:"Persian",dfw_cities:["Dallas"],
+     tonight_idea:"Family-owned Persian in Dallas since 2000 \u2014 koobideh and shish kabobs, saffron rice, and salad Shirazi.",
+     good_for:["Persian craving","family dinner"],website:"http://www.thesahararestaurant.com/"},
+    {id:"kasra",name:"Kasra Restaurant",cuisine:"Persian",dfw_cities:["Richardson"],
+     tonight_idea:"Persian in Richardson \u2014 koobideh, barg, joojeh, and soltani kabobs with basmati and saffron rice.",
+     good_for:["Persian craving","groups"],website:"http://kasrarestaurantandpersiancuisine.com/"},
+    {id:"island-spot",name:"The Island Spot",cuisine:"Jamaican and Caribbean",dfw_cities:["Carrollton"],
+     tonight_idea:"Caribbean in Carrollton with spices imported from Jamaica \u2014 jerk chicken, oxtails, curry goat, and a rum bar.",
+     good_for:["patio","groups","Caribbean craving"],website:"https://island-spot.com/"},
+    {id:"jamaica-gates",name:"Jamaica Gates",cuisine:"Jamaican and Caribbean",dfw_cities:["Arlington"],
+     tonight_idea:"Arlington's Jamaican spot \u2014 Rude Boy jerk chicken over an open flame, slow-cooked oxtails, curry goat, and rice and peas.",
+     good_for:["groups","Caribbean craving"],website:"https://jamaicagates.com/"},
+    {id:"glorias",name:"Gloria's Latin Cuisine",cuisine:"Salvadoran and Tex-Mex",dfw_cities:["Southlake","Fort Worth","Addison","Garland"],
+     tonight_idea:"Founded in Dallas in 1986 by a Salvadoran family \u2014 pupusas with curtido, yuca, black bean dip, and Tex-Mex alongside.",
+     good_for:["groups","patio","pupusas"],website:"http://gloriascuisine.com/locations/southlake.html"}
+
   ];
 
   /* What each spot is like, read straight from its cuisine and tonight idea */
   var foodProfile={
-    "cane-rosso":{craving:["pizza"],form:["finger","simple"],seasoning:["kick","mild"],vibe:["casual","date"],avatar:"pizza"},
-    "rodeo-goat":{craving:["burger"],form:["finger","hearty"],seasoning:["savory","mild"],vibe:["casual","group","patio"],avatar:"burger"},
-    "heim-barbecue":{craving:["barbecue"],form:["hearty","finger"],seasoning:["savory"],vibe:["group","patio","casual"],avatar:"drumstick"},
+    "cane-rosso":{craving:["pizza","italian"],form:["finger","simple"],seasoning:["kick","mild"],vibe:["casual","date"],avatar:"pizza"},
+    "rodeo-goat":{craving:["burger","american"],form:["finger","hearty"],seasoning:["savory","mild"],vibe:["casual","group","patio"],avatar:"burger"},
+    "heim-barbecue":{craving:["barbecue","american"],form:["hearty","finger"],seasoning:["savory"],vibe:["group","patio","casual"],avatar:"drumstick"},
     "hurtado-barbecue":{craving:["barbecue","tacos"],form:["hearty","finger"],seasoning:["savory","kick"],vibe:["casual","group"],avatar:"drumstick"},
-    "malai-kitchen":{craving:["different"],form:["bowl"],seasoning:["spicy","kick"],vibe:["date"],avatar:"bowl"},
-    "oishii":{craving:["sushi","different"],form:["light"],seasoning:["mild","kick"],vibe:["date"],avatar:"sushi"},
-    "the-taco-joint":{craving:["tacos"],form:["finger","simple"],seasoning:["kick","spicy"],vibe:["casual","patio"],avatar:"taco"},
-    "babes-chicken":{craving:["comfort"],form:["hearty","simple","finger"],seasoning:["mild","savory"],vibe:["group","casual"],avatar:"drumstick"},
-    "hg-sply-co":{craving:["different"],form:["light","bowl","simple"],seasoning:["mild"],vibe:["patio","date","casual"],avatar:"bowl"}
+    "malai-kitchen":{craving:["thai","vietnamese","different"],form:["bowl"],seasoning:["spicy","kick"],vibe:["date"],avatar:"bowl"},
+    "oishii":{craving:["sushi","japanese","different"],form:["light"],seasoning:["mild","kick"],vibe:["date"],avatar:"sushi"},
+    "the-taco-joint":{craving:["mexican","texmex","latin"],form:["finger","simple"],seasoning:["kick","spicy"],vibe:["casual","patio"],avatar:"taco"},
+    "babes-chicken":{craving:["southern","american"],form:["hearty","simple","finger"],seasoning:["mild","savory"],vibe:["group","casual"],avatar:"drumstick"},
+    "hg-sply-co":{craving:["different","american"],form:["light","bowl","simple"],seasoning:["mild"],vibe:["patio","date","casual"],avatar:"bowl",tags:["vegetarian"]},
+    "lolas":{craving:["nigerian","westafrican","african","different"],form:["hearty","bowl"],seasoning:["spicy","kick","savory"],vibe:["group","casual"],avatar:"drumstick"},
+    "arona":{craving:["nigerian","westafrican","african","different","comfort"],form:["hearty","bowl"],seasoning:["spicy","kick","savory"],vibe:["casual","group"],avatar:"bowl"},
+    "kemis":{craving:["nigerian","westafrican","african","different","comfort"],form:["hearty","bowl"],seasoning:["spicy","kick"],vibe:["casual"],avatar:"bowl"},
+    "african-village":{craving:["african","westafrican","different"],form:["hearty","bowl"],seasoning:["kick","savory","spicy"],vibe:["group","casual"],avatar:"drumstick"},
+    "chefika":{craving:["turkish","mediterranean","middleeastern","different"],form:["hearty","finger"],seasoning:["savory","kick","mild"],vibe:["date","patio","group"],avatar:"drumstick"},
+    "istanbul-southlake":{craving:["turkish","greek","mediterranean","middleeastern"],form:["hearty","finger"],seasoning:["savory","mild"],vibe:["group","casual","date"],avatar:"drumstick"},
+    "selda":{craving:["turkish","mediterranean","middleeastern","different"],form:["finger","light","hearty"],seasoning:["savory","kick","mild"],vibe:["patio","date","group"],avatar:"pizza"},
+    "queen-sheba":{craving:["ethiopian","african","different"],form:["finger","hearty","bowl"],seasoning:["spicy","kick","savory"],vibe:["group","date","casual"],avatar:"bowl",tags:["vegetarian","vegan"]},
+    "urban-tadka":{craving:["indian","different"],form:["bowl","hearty","finger"],seasoning:["spicy","kick","savory"],vibe:["group","casual","date"],avatar:"bowl",tags:["vegetarian"]},
+    "momo-spot":{craving:["nepali","different","dumplings"],form:["finger","bowl","simple"],seasoning:["spicy","kick"],vibe:["casual","group"],avatar:"bowl"},
+    "jeng-chi":{craving:["chinese","taiwanese","dumplings","different"],form:["finger","bowl","hearty"],seasoning:["savory","kick","mild"],vibe:["group","casual"],avatar:"bowl",tags:["vegetarian"]},
+    "sura":{craving:["korean","barbecue","different"],form:["hearty","finger"],seasoning:["savory","spicy","kick"],vibe:["group","casual"],avatar:"drumstick"},
+    "ramen-hakata":{craving:["japanese","ramen","different"],form:["bowl","simple","hearty"],seasoning:["savory","kick","spicy","mild"],vibe:["casual","date"],avatar:"bowl"},
+    "inihaw":{craving:["filipino","different"],form:["hearty","finger"],seasoning:["savory","kick"],vibe:["group","casual"],avatar:"drumstick"},
+    "cafe-filipino":{craving:["filipino","different","comfort"],form:["hearty","finger"],seasoning:["savory","mild"],vibe:["casual","group"],avatar:"drumstick"},
+    "lucia":{craving:["italian","pasta","different"],form:["bowl","hearty"],seasoning:["savory","mild"],vibe:["date"],avatar:"pizza",tags:["splurge"]},
+    "fadis":{craving:["lebanese","mediterranean","middleeastern"],form:["finger","light","hearty","simple"],seasoning:["mild","savory","kick"],vibe:["casual","group"],avatar:"bowl",tags:["vegetarian","vegan","halal"]},
+    "sahara":{craving:["persian","middleeastern","mediterranean"],form:["hearty","finger"],seasoning:["savory","mild"],vibe:["casual","group"],avatar:"drumstick"},
+    "kasra":{craving:["persian","middleeastern"],form:["hearty","finger"],seasoning:["savory","mild"],vibe:["group","casual","date"],avatar:"drumstick"},
+    "island-spot":{craving:["jamaican","caribbean","different"],form:["hearty"],seasoning:["spicy","kick","savory"],vibe:["patio","group","casual"],avatar:"drumstick"},
+    "jamaica-gates":{craving:["jamaican","caribbean","different"],form:["hearty"],seasoning:["spicy","kick","savory"],vibe:["group","casual","date"],avatar:"drumstick"},
+    "glorias":{craving:["salvadoran","texmex","mexican","latin","tacos"],form:["finger","hearty","simple"],seasoning:["kick","mild","savory"],vibe:["group","patio","casual"],avatar:"taco"}
+
   };
 
   /* ---- Hand-drawn talking food. Every host has eyes that blink and follow
@@ -1027,14 +1264,13 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
           "types", little arms, and its own way of celebrating. ---- */
   function face(x,y,scale,skin){
     return '<g transform="translate('+x+' '+y+') scale('+(scale||1)+')">'
-      +'<ellipse cx="-30" cy="10" rx="9" ry="5.5" fill="#f29a7a" opacity=".65"/>'
-      +'<ellipse cx="30" cy="10" rx="9" ry="5.5" fill="#f29a7a" opacity=".65"/>'
+      +'<ellipse class="cheek" cx="-30" cy="10" rx="9" ry="5.5" fill="#f29a7a" opacity=".65"/>'
+      +'<ellipse class="cheek" cx="30" cy="10" rx="9" ry="5.5" fill="#f29a7a" opacity=".65"/>'
       +'<g class="eyes">'
-      +'<ellipse cx="-15" cy="-4" rx="9.5" ry="11" fill="#fff"/><ellipse cx="15" cy="-4" rx="9.5" ry="11" fill="#fff"/>'
-      +'<g class="pupils"><circle cx="-15" cy="-3" r="5" fill="#241812"/><circle cx="15" cy="-3" r="5" fill="#241812"/>'
-      +'<circle cx="-13.4" cy="-5" r="1.7" fill="#fff"/><circle cx="16.6" cy="-5" r="1.7" fill="#fff"/></g></g>'
-      +'<path d="M-24 -19 Q-15 -24 -6 -19" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>'
-      +'<path d="M6 -19 Q15 -24 24 -19" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<g class="eye-l"><ellipse cx="-15" cy="-4" rx="9.5" ry="11" fill="#fff"/><g class="pupils"><circle cx="-15" cy="-3" r="5" fill="#241812"/><circle cx="-13.4" cy="-5" r="1.7" fill="#fff"/></g></g>'
+      +'<g class="eye-r"><ellipse cx="15" cy="-4" rx="9.5" ry="11" fill="#fff"/><g class="pupils"><circle cx="15" cy="-3" r="5" fill="#241812"/><circle cx="16.6" cy="-5" r="1.7" fill="#fff"/></g></g></g>'
+      +'<path class="brow brow-l" d="M-24 -19 Q-15 -24 -6 -19" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<path class="brow brow-r" d="M6 -19 Q15 -24 24 -19" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>'
       +'<path d="M1 -2 Q6 4 0 8 Q-3 10 -5 8" stroke="'+(skin||"#b06a35")+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
       +'<g class="mouth"><path d="M-12 13 Q0 26 12 13 Q0 18 -12 13Z" fill="#5b2418"/>'
       +'<path d="M-7 18.5 Q0 23 7 18.5 Q0 20.5 -7 18.5Z" fill="#e87a72"/></g>'
@@ -1119,10 +1355,335 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
     drumstick:{name:"Duke the Drumstick",role:"Brings the final verdict, fresh off the smoker."}
   };
 
+
+  /* ---- Benny's brain: a hand-built cuisine knowledge base ----
+     Every culture below is recognized by country, by people, and by its
+     dishes. "picks" are verified DFW spots in the set above that really
+     cook that food. When a cuisine has no verified local spot yet, Benny
+     says so plainly and offers labeled flavor neighbors instead of
+     pretending an unrelated restaurant is the real thing. */
+  function C(id,label,match,terms,dishes,picks,near){
+    return {id:id,label:label,match:match,terms:terms||"",dishes:dishes,picks:picks||[],near:near||[]};
+  }
+  var cuisineKB=[
+    /* Africa */
+    C("nigerian","Nigerian","nigeria|nigerian|naija","jollof|egusi|suya|pounded yam|amala|moi moi|moin moin|pepper soup|efo riro|ogbono|afang|edikang ikong|akara|puff puff|dodo|fufu|garri|eba|ofada|abacha|nkwobi|isi ewu|banga|sharwama",
+      "smoky jollof rice, egusi, suya off the grill, pepper soup, and sweet fried plantain",["lolas","arona","kemis"],["african-village","queen-sheba"]),
+    C("ghanaian","Ghanaian","ghana|ghanaian","waakye|kelewele|kenkey|banku|kontomire|red red|groundnut soup|light soup|shito|bofrot|hausa koko",
+      "waakye, kelewele, banku with tilapia, groundnut soup, and shito with real fire in it",[],["lolas","kemis","african-village"]),
+    C("cameroonian","Cameroonian","cameroon|cameroonian","ndole|eru|achu|koki|poulet dg|beignets",
+      "ndole, eru, achu, and poulet DG",[],["african-village","lolas","kemis"]),
+    C("senegalese","Senegalese","senegal|senegalese","thieboudienne|ceebu jen|yassa|mafe|accara",
+      "thieboudienne, chicken yassa with caramelized onions, and mafe",[],["african-village","lolas"]),
+    C("ivorian","Ivorian","ivory coast|ivorian|cote d ivoire","attieke|kedjenou|alloco|garba",
+      "attieke, kedjenou, and alloco",[],["african-village","kemis"]),
+    C("liberian","Liberian","liberia|liberian","palava sauce|check rice|torborgee",
+      "palava sauce, check rice, and torborgee",[],["african-village","lolas"]),
+    C("sierra","Sierra Leonean","sierra leone|sierra leonean","cassava leaves|groundnut stew|fry fry",
+      "cassava leaves, groundnut stew, and jollof done their way",[],["african-village","kemis"]),
+    C("ethiopian","Ethiopian","ethiopia|ethiopian|habesha","injera|doro wat|doro wot|tibs|kitfo|shiro|berbere|misir|gomen|ayib",
+      "a shared platter on sour injera, doro wat, tibs, shiro, and berbere heat",["queen-sheba"],["african-village","lolas"]),
+    C("eritrean","Eritrean","eritrea|eritrean","zigni|hilbet|taita|kitcha",
+      "zigni, hilbet, and injera-style taita",[],["queen-sheba","african-village"]),
+    C("somali","Somali","somalia|somali","bariis|canjeero|sambusa|suqaar|xawaash",
+      "bariis with xawaash spice, suqaar, canjeero, and sambusas",[],["queen-sheba","african-village","urban-tadka"]),
+    C("kenyan","Kenyan","kenya|kenyan","ugali|nyama choma|sukuma|githeri|pilau|mandazi|chapati",
+      "nyama choma, ugali and sukuma wiki, pilau, and chapati",[],["african-village","queen-sheba"]),
+    C("tanzanian","Tanzanian","tanzania|tanzanian","mishkaki|chipsi mayai|wali",
+      "mishkaki skewers, chipsi mayai, and coconut rice",[],["african-village","queen-sheba"]),
+    C("southafrican","South African","south africa|south african","braai|bobotie|bunny chow|biltong|pap and wors|chakalaka",
+      "a proper braai, bobotie, bunny chow, and chakalaka",[],["african-village","heim-barbecue"]),
+    C("congolese","Congolese","congo|congolese","moambe|pondu|saka saka|kwanga",
+      "moambe chicken, pondu, and kwanga",[],["african-village","kemis"]),
+    C("moroccan","Moroccan","morocco|moroccan","tagine|tajine|couscous|harira|pastilla|bastilla|msemen|rfissa",
+      "slow tagines, fluffy couscous, harira, and pastilla",[],["fadis","african-village","selda"]),
+    C("egyptian","Egyptian","egypt|egyptian","koshari|ful medames|molokhia|mahshi|hawawshi|feteer",
+      "koshari, ful medames, molokhia, and hawawshi",[],["fadis","selda"]),
+    C("tunisian","Tunisian","tunisia|tunisian","brik|ojja|lablabi|harissa",
+      "brik with a runny egg, ojja, lablabi, and harissa",[],["fadis","selda"]),
+    C("algerian","Algerian","algeria|algerian","chorba|rechta|mhajeb",
+      "chorba, rechta, and mhajeb",[],["fadis","selda"]),
+    C("sudanese","Sudanese","sudan|sudanese","kisra|asida|ful sudani",
+      "kisra, asida, and ful",[],["queen-sheba","fadis"]),
+    C("westafrican","West African","west africa|west african","","jollof, egusi, suya, fufu, and pepper soup",["lolas","arona","kemis","african-village"],["queen-sheba"]),
+    C("african","African","africa|african","","jollof and fufu in the west, injera in the east, tagines in the north",["african-village","lolas","queen-sheba","arona"],["kemis"]),
+    /* Middle East and the Mediterranean */
+    C("turkish","Turkish","turkish|turkiye|turkey|ottoman","adana|iskender|lahmacun|kunefe|knafeh|baklava|borek|pide|doner|kofte|menemen|simit|manti|hunkar|turkish coffee|turkish tea|ezme|piyaz",
+      "charcoal Adana and Iskender kebabs, lahmacun, pide, baklava, and kunefe with Turkish tea",["chefika","istanbul-southlake","selda"],["fadis","sahara"]),
+    C("greek","Greek","greece|greek","gyro|souvlaki|moussaka|spanakopita|tzatziki|saganaki|dolmadakia|pastitsio|loukoumades",
+      "souvlaki, moussaka, spanakopita, tzatziki, and lemon potatoes",["istanbul-southlake"],["fadis","selda","chefika"]),
+    C("lebanese","Lebanese","lebanon|lebanese","shawarma|falafel|tabbouleh|fattoush|kibbeh|manakish|kafta|hummus|baba ghanoush|labneh",
+      "shawarma, falafel, tabbouleh, fattoush, kibbeh, and proper hummus",["fadis"],["selda","chefika"]),
+    C("syrian","Syrian","syria|syrian","muhammara|kibbeh nayyeh|fatteh|yabraq",
+      "muhammara, fatteh, kibbeh, and Aleppo pepper warmth",[],["fadis","selda"]),
+    C("palestinian","Palestinian","palestine|palestinian","musakhan|maqluba|msakhan|knafeh nabulsieh",
+      "musakhan with sumac onions, maqluba flipped at the table, and knafeh",[],["fadis","selda","chefika"]),
+    C("jordanian","Jordanian","jordan|jordanian","mansaf|zarb",
+      "mansaf with jameed, and zarb cooked underground",[],["fadis","sahara"]),
+    C("israeli","Israeli","israel|israeli","shakshuka|sabich|malawach|jachnun|bourekas",
+      "shakshuka, sabich, malawach, and bourekas",[],["fadis","selda"]),
+    C("persian","Persian","persia|persian|iran|iranian","koobideh|ghormeh sabzi|fesenjan|tahdig|joojeh|barg kabob|soltani|kashk|zereshk|saffron rice|doogh|ash reshteh",
+      "koobideh over saffron rice, ghormeh sabzi, fesenjan, and crispy tahdig",["sahara","kasra"],["chefika","fadis"]),
+    C("iraqi","Iraqi","iraq|iraqi","masgouf|quzi|dolma iraqi|tashreeb|kubba",
+      "masgouf, quzi lamb, kubba, and tashreeb",[],["sahara","kasra","fadis"]),
+    C("afghan","Afghan","afghanistan|afghan","kabuli pulao|qabili palau|mantu|bolani|aushak|chapli",
+      "kabuli pulao with raisins and carrots, mantu, bolani, and chapli kebab",[],["kasra","sahara","urban-tadka"]),
+    C("yemeni","Yemeni","yemen|yemeni","mandi|sahawiq|saltah|fahsa|bint al sahn",
+      "smoky mandi, saltah bubbling in stone, and sahawiq",[],["fadis","sahara"]),
+    C("arab","Arab","arab|arabic|saudi|emirati|kuwaiti|qatari|omani","kabsa|machboos|harees|thareed",
+      "kabsa, machboos, grilled meats, and mezze for the table",[],["fadis","sahara","selda"]),
+    C("kurdish","Kurdish","kurdish|kurdistan","kutilk|biryani kurdish|dolma",
+      "dolma, kutilk, and grilled kebabs with flatbread",[],["chefika","sahara","kasra"]),
+    C("armenian","Armenian","armenia|armenian","khorovats|ghapama|lavash|harissa armenian",
+      "khorovats off the skewer, ghapama, and fresh lavash",[],["kasra","chefika"]),
+    C("georgian","Georgian","georgia|georgian","khachapuri|khinkali|mtsvadi|pkhali|churchkhela",
+      "khachapuri with a runny yolk, khinkali, and pkhali",[],["chefika","kasra","momo-spot"]),
+    C("mediterranean","Mediterranean","mediterranean","","grilled kebabs, hummus, salads, flatbreads, and olive oil on everything",["selda","fadis","chefika","sahara","istanbul-southlake"],["kasra"]),
+    C("middleeastern","Middle Eastern","middle east|middle eastern","kebab|kabob|mezze|meze|pita",
+      "kebabs, mezze, hummus, and warm flatbread",["fadis","chefika","sahara","selda","kasra"],["istanbul-southlake"]),
+    /* South and Central Asia */
+    C("indian","Indian","india|indian|punjabi|gujarati|tamil|kerala|hyderabadi|bengali|marathi","biryani|butter chicken|paneer|dal makhni|dal makhani|samosa|naan|tikka masala|dosa|idli|vada|chaat|tandoori|korma|vindaloo|saag|chole|rajma|paratha|gulab jamun|lassi|masala",
+      "biryani, paneer, dal makhni, samosas, dosas, and naan straight from the tandoor",["urban-tadka"],["momo-spot"]),
+    C("pakistani","Pakistani","pakistan|pakistani","nihari|haleem|seekh kebab|karahi|chapli kebab|sajji|bun kebab|daal",
+      "nihari, haleem, chicken karahi, seekh kebabs, and biryani with real heat",[],["urban-tadka","kasra"]),
+    C("bangladeshi","Bangladeshi","bangladesh|bangladeshi","kacchi|bhuna khichuri|ilish|fuchka|pitha",
+      "kacchi biryani, ilish, fuchka, and pitha",[],["urban-tadka"]),
+    C("srilankan","Sri Lankan","sri lanka|sri lankan","kottu|hoppers|appa|pol sambol|lamprais|string hoppers",
+      "kottu chopped on the griddle, hoppers, and pol sambol",[],["urban-tadka","malai-kitchen"]),
+    C("nepali","Nepalese","nepal|nepali|nepalese|newari|himalayan","momo|jhol|thukpa|dal bhat|sekuwa|choila|chatamari|achar",
+      "momo in jhol, dal bhat, sekuwa, choila, and achar with a kick",["momo-spot"],["urban-tadka","jeng-chi"]),
+    C("tibetan","Tibetan","tibet|tibetan","thenthuk|shabhalep|tingmo|laphing",
+      "momo, thenthuk noodle soup, shabhalep, and tingmo",[],["momo-spot","jeng-chi"]),
+    C("bhutanese","Bhutanese","bhutan|bhutanese","ema datshi|kewa datshi|phaksha",
+      "ema datshi — chiles and cheese, unapologetically spicy",[],["momo-spot","urban-tadka"]),
+    C("uzbek","Uzbek and Central Asian","uzbek|uzbekistan|kazakh|kyrgyz|tajik|turkmen|central asian","plov|lagman|samsa|beshbarmak|manti",
+      "plov, lagman noodles, samsa, and manti",[],["kasra","momo-spot"]),
+    C("mongolian","Mongolian","mongolia|mongolian","buuz|khuushuur|tsuivan",
+      "buuz dumplings, khuushuur, and tsuivan",[],["momo-spot","jeng-chi"]),
+    /* East and Southeast Asia */
+    C("chinese","Chinese","china|chinese|cantonese|sichuan|szechuan|hunan|shanghainese|hong kong|dim sum","xiao long bao|soup dumpling|wonton|char siu|peking duck|mapo|dan dan|hot pot|congee|lo mein|chow mein|fried rice|kung pao|siu mai|har gow|bao|gyoza chinese",
+      "soup dumplings, wontons in chili oil, hand-pulled noodles, and dim sum",["jeng-chi"],["momo-spot","malai-kitchen"]),
+    C("taiwanese","Taiwanese","taiwan|taiwanese","beef noodle soup|gua bao|lu rou fan|oyster omelette|popcorn chicken|boba|bubble tea",
+      "beef noodle soup, gua bao, lu rou fan, and bubble tea",["jeng-chi"],["malai-kitchen"]),
+    C("korean","Korean","korea|korean|kbbq|korean bbq","bulgogi|bibimbap|kimchi|banchan|galbi|kalbi|samgyeopsal|tteokbokki|japchae|sundubu|jjigae|kimbap|gimbap|fried chicken korean|naengmyeon|seolleongtang",
+      "tabletop barbecue, banchan covering the table, kimchi, bibimbap, and sundubu",["sura"],["jeng-chi","ramen-hakata"]),
+    C("japanese","Japanese","japan|japanese","sushi|sashimi|ramen|udon|soba|tempura|katsu|yakitori|takoyaki|okonomiyaki|donburi|tonkotsu|miso|gyoza|karaage|omakase|nigiri|maki",
+      "sushi, ramen, tempura, katsu, and yakitori",["oishii","ramen-hakata"],["jeng-chi"]),
+    C("sushi","Sushi","sushi|sashimi","","fresh rolls, nigiri, and sashimi",["oishii"],["ramen-hakata"]),
+    C("ramen","Ramen","ramen|noodle soup","","rich broth, springy noodles, chashu, and a soft egg",["ramen-hakata","jeng-chi"],["malai-kitchen"]),
+    C("thai","Thai","thailand|thai","pad thai|drunken noodle|pad see ew|tom yum|tom kha|green curry|massaman|som tam|larb|khao soi|satay|basil chicken|mango sticky",
+      "pad thai, drunken noodles, tom yum, green curry, and som tam with balance — hot, sour, salty, sweet",["malai-kitchen"],["jeng-chi"]),
+    C("vietnamese","Vietnamese","vietnam|vietnamese","pho|banh mi|bun bo hue|bun cha|goi cuon|spring roll|com tam|ca phe|mi quang",
+      "pho, banh mi, bun bo hue, fresh herbs, and strong coffee",["malai-kitchen"],["ramen-hakata","jeng-chi"]),
+    C("cambodian","Cambodian","cambodia|cambodian|khmer","amok|lok lak|kuy teav|nom banh chok",
+      "fish amok, lok lak, and kuy teav",[],["malai-kitchen"]),
+    C("lao","Lao","laos|lao|laotian","laap|tam mak hoong|khao piak|sai oua|sticky rice",
+      "laap, tam mak hoong, sai oua sausage, and sticky rice eaten by hand",[],["malai-kitchen"]),
+    C("burmese","Burmese","burma|burmese|myanmar","mohinga|laphet|tea leaf salad|shan noodles",
+      "mohinga, tea leaf salad, and Shan noodles",[],["malai-kitchen","momo-spot"]),
+    C("malaysian","Malaysian","malaysia|malaysian","nasi lemak|rendang|laksa|char kway teow|roti canai|satay malaysian",
+      "nasi lemak, rendang, laksa, and roti canai",[],["malai-kitchen","urban-tadka"]),
+    C("indonesian","Indonesian","indonesia|indonesian|balinese","nasi goreng|mie goreng|gado gado|soto|babi guling|tempeh",
+      "nasi goreng, rendang, gado gado, and soto",[],["malai-kitchen","inihaw"]),
+    C("filipino","Filipino","philippines|filipino|pinoy","adobo|sinigang|lechon|sisig|lumpia|pancit|kare kare|crispy pata|halo halo|ube|silog|tapsilog|dinuguan|pinakbet|inihaw|calamansi|bibingka",
+      "adobo, sinigang, lechon kawali, sisig, lumpia, garlic rice, and halo-halo",["inihaw","cafe-filipino"],["malai-kitchen"]),
+    C("singaporean","Singaporean","singapore|singaporean","hainanese chicken|chili crab|kaya|bak kut teh",
+      "Hainanese chicken rice, chili crab, and kaya toast",[],["jeng-chi","malai-kitchen"]),
+    C("asian","Asian","asian","","dumplings, noodles, curries, barbecue, and sushi",["malai-kitchen","jeng-chi","sura","oishii"],["ramen-hakata"]),
+    /* Europe */
+    C("italian","Italian","italy|italian|sicilian|neapolitan|tuscan","pasta|risotto|gnocchi|ravioli|bolognese|carbonara|lasagna|salumi|burrata|osso buco|tiramisu|arancini|focaccia|prosciutto",
+      "handmade pasta, risotto, salumi, wood-fired pizza, and tiramisu",["lucia","cane-rosso"],["selda"]),
+    C("spanish","Spanish","spain|spanish|catalan|basque","paella|tapas|jamon|patatas bravas|gambas|croquetas|tortilla espanola|gazpacho|churros",
+      "paella with socarrat, tapas, jamon, patatas bravas, and churros",[],["selda","lucia"]),
+    C("portuguese","Portuguese","portugal|portuguese","bacalhau|piri piri|pastel de nata|caldo verde|francesinha",
+      "bacalhau, piri piri chicken, caldo verde, and pastel de nata",[],["lucia","selda"]),
+    C("french","French","france|french|parisian|provencal","coq au vin|boeuf bourguignon|ratatouille|duck confit|croissant|bouillabaisse|cassoulet|steak frites|souffle|bistro",
+      "duck confit, boeuf bourguignon, steak frites, and a proper bistro room",[],["lucia","chefika"]),
+    C("german","German","germany|german|bavarian|austrian|austria","schnitzel|bratwurst|spaetzle|sauerbraten|pretzel|currywurst|rouladen|strudel",
+      "schnitzel, bratwurst, spaetzle, pretzels, and beer-hall energy",[],["heim-barbecue","rodeo-goat"]),
+    C("polish","Polish","poland|polish","pierogi|bigos|golabki|zurek|kielbasa|paczki",
+      "pierogi, bigos, golabki, and zurek",[],["momo-spot","jeng-chi"]),
+    C("ukrainian","Ukrainian","ukraine|ukrainian","borscht|varenyky|holubtsi|deruny|syrniki",
+      "borscht, varenyky, holubtsi, and deruny",[],["momo-spot","lucia"]),
+    C("russian","Russian","russia|russian","pelmeni|blini|stroganoff|pirozhki|olivier",
+      "pelmeni, blini, stroganoff, and pirozhki",[],["momo-spot","jeng-chi"]),
+    C("hungarian","Hungarian","hungary|hungarian","goulash|paprikash|langos|chimney cake",
+      "goulash, chicken paprikash, and langos",[],["lucia","chefika"]),
+    C("balkan","Balkan","balkan|serbian|croatian|bosnian|serbia|croatia|bosnia|macedonian|albanian|bulgarian|romanian","cevapi|burek|sarma|ajvar|pleskavica|mici|sarmale",
+      "cevapi, burek, sarma, and ajvar",[],["chefika","selda"]),
+    C("british","British and Irish","british|english|ireland|irish|scottish|welsh","fish and chips|shepherds pie|bangers|sunday roast|full english|irish stew|haggis|meat pie british",
+      "fish and chips, a Sunday roast, shepherd's pie, and a pub table",[],["babes-chicken","rodeo-goat"]),
+    C("scandinavian","Scandinavian","scandinavian|swedish|danish|norwegian|finnish|sweden|denmark|norway|finland","swedish meatballs|smorrebrod|gravlax|fika|karjalanpiirakka",
+      "meatballs with lingonberry, smorrebrod, and gravlax",[],["lucia","hg-sply-co"]),
+    C("dutch","Dutch","netherlands|dutch|holland","bitterballen|stamppot|stroopwafel|haring",
+      "bitterballen, stamppot, and stroopwafels",[],["rodeo-goat","lucia"]),
+    C("european","European","europe|european","","handmade pasta, wood-fired pizza, and old-world dining rooms",["lucia","cane-rosso"],["selda"]),
+    /* Latin America and the Caribbean */
+    C("mexican","Mexican","mexico|mexican|oaxacan|yucatecan|jalisco","tacos|taco|birria|al pastor|carnitas|mole|pozole|menudo|tamales|elote|quesabirria|cochinita|chilaquiles|tlayuda|aguachile|ceviche mexican",
+      "tacos al pastor, birria, mole, pozole, tamales, and elote",["the-taco-joint","glorias","hurtado-barbecue"],["cane-rosso"]),
+    C("texmex","Tex-Mex","tex mex|texmex|tejano","fajitas|queso|enchiladas|chimichanga|margarita",
+      "fajitas, queso, enchiladas, and a patio",["the-taco-joint","glorias"],["hurtado-barbecue"]),
+    C("salvadoran","Salvadoran","el salvador|salvadoran|salvadorean","pupusas|pupusa|curtido|yuca frita|panes con pollo|sopa de pata|loroco",
+      "pupusas with curtido, yuca frita, and panes con pollo",["glorias"],["the-taco-joint"]),
+    C("guatemalan","Guatemalan","guatemala|guatemalan","pepian|jocon|kak ik|rellenitos|shucos",
+      "pepian, jocon, kak'ik, and rellenitos",[],["glorias","the-taco-joint"]),
+    C("honduran","Honduran","honduras|honduran","baleadas|sopa de caracol|pollo chuco",
+      "baleadas, sopa de caracol, and pollo chuco",[],["glorias"]),
+    C("nicaraguan","Nicaraguan","nicaragua|nicaraguan","gallo pinto|nacatamal|vigoron|quesillo",
+      "gallo pinto, nacatamal, and vigoron",[],["glorias"]),
+    C("costarican","Costa Rican and Panamanian","costa rica|costa rican|panama|panamanian","casado|sancocho panama|ropa vieja panama|carimanola",
+      "casado plates, gallo pinto, and sancocho",[],["glorias","island-spot"]),
+    C("cuban","Cuban","cuba|cuban","ropa vieja|lechon asado|moros|vaca frita|cuban sandwich|picadillo cuban|tostones|cafecito",
+      "ropa vieja, lechon asado, moros y cristianos, tostones, and cafecito",[],["island-spot","glorias"]),
+    C("puertorican","Puerto Rican","puerto rico|puerto rican|boricua","mofongo|pernil|arroz con gandules|pasteles|alcapurrias|tripleta|coquito",
+      "mofongo, pernil, arroz con gandules, and alcapurrias",[],["island-spot","jamaica-gates"]),
+    C("dominican","Dominican","dominican republic|dominican","mangu|la bandera|sancocho|mofongo dominican|chimi|yaroa|tostones dominican",
+      "mangu with los tres golpes, la bandera, and sancocho",[],["island-spot","jamaica-gates"]),
+    C("jamaican","Jamaican","jamaica|jamaican","jerk|oxtail|oxtails|curry goat|rice and peas|ackee|escovitch|brown stew|beef patty|festival|rum punch|plantain jamaican",
+      "jerk chicken off the flame, oxtails, curry goat, rice and peas, and plantain",["island-spot","jamaica-gates"],["lolas"]),
+    C("haitian","Haitian","haiti|haitian","griot|diri|pikliz|soup joumou|legim|tasso",
+      "griot, diri djon djon, pikliz, and soup joumou",[],["island-spot","lolas"]),
+    C("trinidadian","Trinidadian","trinidad|trinidadian|tobago","doubles|roti|pelau|callaloo|bake and shark|pholourie",
+      "doubles, roti, pelau, and bake and shark",[],["island-spot","urban-tadka"]),
+    C("bahamian","Bahamian","bahamas|bahamian","conch|cracked conch|peas and rice|guava duff",
+      "cracked conch, peas and rice, and guava duff",[],["island-spot"]),
+    C("caribbean","Caribbean","caribbean|island food","","jerk, oxtails, curry goat, rice and peas, and rum punch",["island-spot","jamaica-gates"],["glorias"]),
+    C("brazilian","Brazilian","brazil|brazilian","feijoada|picanha|churrasco|pao de queijo|moqueca|coxinha|brigadeiro|acai",
+      "churrasco, picanha, feijoada, pao de queijo, and moqueca",[],["heim-barbecue","island-spot"]),
+    C("peruvian","Peruvian","peru|peruvian","ceviche|lomo saltado|aji de gallina|anticuchos|causa|pisco|chaufa|pollo a la brasa",
+      "ceviche, lomo saltado, aji de gallina, anticuchos, and pollo a la brasa",[],["glorias","oishii"]),
+    C("argentinian","Argentinian","argentina|argentinian|argentine","asado|empanadas|chimichurri|milanesa|provoleta|dulce de leche|alfajores",
+      "asado, empanadas, chimichurri, and milanesa",[],["heim-barbecue","chefika"]),
+    C("colombian","Colombian","colombia|colombian","bandeja paisa|arepas|ajiaco|empanadas colombian|sancocho colombian|bunuelos",
+      "bandeja paisa, arepas, ajiaco, and bunuelos",[],["glorias","island-spot"]),
+    C("venezuelan","Venezuelan","venezuela|venezuelan","arepa|cachapa|pabellon|tequenos|hallacas",
+      "arepas, cachapas, pabellon, and tequenos",[],["glorias"]),
+    C("chilean","Chilean","chile|chilean","pastel de choclo|completo|empanadas de pino|cazuela",
+      "pastel de choclo, empanadas de pino, and cazuela",[],["glorias"]),
+    C("ecuadorian","Ecuadorian","ecuador|ecuadorian","encebollado|hornado|llapingachos|guatita",
+      "encebollado, hornado, and llapingachos",[],["glorias","island-spot"]),
+    C("bolivian","Bolivian","bolivia|bolivian","saltenas|pique macho|silpancho|sopa de mani",
+      "saltenas, pique macho, and silpancho",[],["glorias"]),
+    C("latin","Latin American","latin|latin american|hispanic|south american|central american","","pupusas, tacos, fajitas, and plantains",["glorias","the-taco-joint"],["island-spot"]),
+    /* American regions and cravings */
+    C("cajun","Cajun and Creole","cajun|creole|new orleans|louisiana","gumbo|jambalaya|etouffee|po boy|poboy|boudin|beignets new orleans|red beans|muffuletta|crawfish",
+      "gumbo, jambalaya, etouffee, po'boys, and beignets",[],["babes-chicken","island-spot"]),
+    C("southern","Southern and soul food","southern|soul food|comfort food|country cooking","fried chicken|chicken fried steak|collard|mac and cheese|cornbread|catfish|oxtails southern|grits|biscuits|smothered",
+      "fried chicken, chicken-fried steak, collards, mac and cheese, and cornbread",["babes-chicken"],["heim-barbecue","island-spot"]),
+    C("barbecue","Texas barbecue","barbecue|bbq|smokehouse","brisket|burnt ends|ribs|smoked|pulled pork|sausage links|pitmaster",
+      "brisket with bark, burnt ends, ribs, and pickles on butcher paper",["heim-barbecue","hurtado-barbecue"],["sura","rodeo-goat"]),
+    C("burger","Burgers","burgers|burger|hamburger|cheeseburger|smash burger","","a proper burger, fries, and a patio",["rodeo-goat"],["heim-barbecue"]),
+    C("pizza","Pizza","pizza|pizzeria","margherita|pepperoni|wood fired|neapolitan pizza|calzone",
+      "wood-fired pizza with a blistered crust",["cane-rosso"],["lucia"]),
+    C("pasta","Pasta","pasta night|noodles italian","","handmade pasta and bread for the sauce",["lucia"],["cane-rosso"]),
+    C("dumplings","Dumplings","dumplings|dumpling","","soup dumplings, momo, wontons, and chili oil",["jeng-chi","momo-spot"],["ramen-hakata"]),
+    C("curry","Curry","curry night","curry","curries from India, Thailand, and the Caribbean — all different, all right",["urban-tadka","malai-kitchen","jamaica-gates"],["momo-spot"]),
+    C("seafood","Seafood","seafood","oysters|crab legs|lobster|grilled fish|fried fish|shrimp","fish, shrimp, and things from the water",[],["oishii","inihaw","island-spot"]),
+    C("steak","Steakhouse","steakhouse","ribeye|filet mignon|prime rib|wagyu|a steak|steak dinner","a serious cut of beef and classic sides",[],["heim-barbecue","chefika","sura"]),
+    C("breakfast","Breakfast and brunch","breakfast|brunch|pancakes|waffles|omelette|omelet|eggs benedict","","eggs, pancakes, coffee, and nowhere to be",[],["babes-chicken","hg-sply-co"]),
+    C("dessert","Dessert","dessert|sweet|ice cream|cake|bakery|pastry|pastries","","kunefe, baklava, halo-halo, and something sweet to end on",[],["chefika","selda","cafe-filipino"]),
+    C("american","American","american|diner|new american|gastropub","","burgers, patios, bowls, and easy crowd-pleasers",["rodeo-goat","hg-sply-co","babes-chicken"],["heim-barbecue"]),
+    C("different","Something different","something different|something new|adventurous|surprise me|new cuisine|try something","","a cuisine you do not eat every week",["queen-sheba","momo-spot","malai-kitchen","lolas"],["jeng-chi"]),
+    C("ugandan","Ugandan","uganda|ugandan","rolex|matoke|luwombo|posho","a rolex chapati roll, matoke, and luwombo",[],["african-village","queen-sheba"]),
+    C("zimbabwean","Zimbabwean","zimbabwe|zimbabwean","sadza|nyama|muriwo","sadza, nyama, and muriwo",[],["african-village"]),
+    C("angolan","Angolan","angola|angolan","muamba|calulu|funge","muamba de galinha, calulu, and funge",[],["african-village","kemis"]),
+    C("mozambican","Mozambican","mozambique|mozambican","piri piri prawns|matapa|xima","piri piri prawns, matapa, and xima",[],["african-village","island-spot"]),
+    C("mauritian","Mauritian and Malagasy","mauritius|mauritian|madagascar|malagasy","dholl puri|romazava|gateau piment","dholl puri, romazava, and island curries",[],["urban-tadka","african-village"]),
+    C("rwandan","Rwandan and Burundian","rwanda|rwandan|burundi|burundian","isombe|brochettes|ugali rwandan","isombe, brochettes, and plantains",[],["african-village","queen-sheba"]),
+    C("czech","Czech and Slovak","czech|czechia|slovak|slovakia","svickova|knedliky|bryndzove|halusky|trdelnik","svickova with dumplings, halusky, and trdelnik",[],["lucia","momo-spot"]),
+    C("baltic","Baltic","lithuanian|latvian|estonian|lithuania|latvia|estonia","cepelinai|kibinai|piradzini|verivorst","cepelinai, kibinai, and rye bread with everything",[],["lucia","momo-spot"]),
+    C("belgian","Belgian and Swiss","belgium|belgian|switzerland|swiss","moules frites|stoofvlees|fondue|raclette|rosti|waffles belgian","moules-frites, stoofvlees, fondue, and raclette",[],["lucia","rodeo-goat"]),
+    C("cypriot","Cypriot and Maltese","cyprus|cypriot|malta|maltese","halloumi|souvlakia|pastizzi|fenkata","halloumi, souvlakia, and pastizzi",[],["istanbul-southlake","fadis"]),
+    C("uruguayan","Uruguayan and Paraguayan","uruguay|uruguayan|paraguay|paraguayan","chivito|asado uruguayan|sopa paraguaya|chipa","chivito, asado, chipa, and sopa paraguaya",[],["heim-barbecue","glorias"]),
+    C("guyanese","Guyanese and Surinamese","guyana|guyanese|suriname|surinamese","pepperpot|cook up rice|pom|roti guyanese","pepperpot, cook-up rice, roti, and pom",[],["island-spot","urban-tadka"]),
+    C("hawaiian","Hawaiian","hawaii|hawaiian","poke|loco moco|kalua pig|spam musubi|haupia|shave ice","poke, loco moco, kalua pig, and spam musubi",[],["oishii","inihaw"]),
+    C("pacific","Pacific Islander","samoan|samoa|tongan|tonga|fijian|fiji|maori|polynesian|pacific islander","palusami|oka|kokoda|hangi|lovo","palusami, oka, kokoda, and food from the earth oven",[],["inihaw","island-spot"]),
+    C("indigenous","Indigenous and Native American","indigenous|native american|cherokee|navajo|comanche|choctaw|chickasaw|osage","fry bread|three sisters|bison|blue corn|wild rice","fry bread, three sisters, bison, blue corn, and wild rice",[],["babes-chicken","heim-barbecue"]),
+    C("deli","Jewish deli","jewish deli|deli|kosher deli|ashkenazi","pastrami|corned beef|matzo ball|knish|bagels|lox|brisket deli|rugelach","pastrami on rye, matzo ball soup, knishes, bagels and lox",[],["rodeo-goat","lucia"]),
+    C("philly","Philadelphia and East Coast","philadelphia|philly|new york|chicago|detroit|boston|new england","cheesesteak|deep dish|lobster roll|clam chowder|italian beef|hoagie","cheesesteaks, lobster rolls, clam chowder, and deep dish",[],["cane-rosso","rodeo-goat"]),
+    C("kbbqregions","Regional American barbecue","kansas city|memphis|carolina|st louis|alabama white","burnt ends kc|dry rub|vinegar sauce|white sauce","Kansas City burnt ends, Memphis dry rub, Carolina vinegar, Alabama white sauce",["heim-barbecue","hurtado-barbecue"],["rodeo-goat"]),
+    C("fusion","Fusion","fusion|korean mexican|texas fusion","","cultures meeting on one plate, done on purpose",["hurtado-barbecue","malai-kitchen","hg-sply-co"],["sura"]),
+    C("veganfood","Plant-based","plant based restaurant|vegan restaurant|vegetarian restaurant","","vegetables as the main event, not the apology",[],["queen-sheba","fadis","hg-sply-co"])
+
+  ];
+  var cuisineById={};
+  cuisineKB.forEach(function(c){cuisineById[c.id]=c;});
+  var chatMemory=null;
+  function freshMemory(){return {cuisines:[],excluded:[],diet:[],budget:null,occasion:[],pendingCuisine:null,heard:[]};}
+  chatMemory=freshMemory();
+  function normalizeText(raw){
+    var t=String(raw||"").toLowerCase();
+    if(t.normalize)t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    return " "+t.replace(/[\u2019']/g,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ")+" ";
+  }
+  function termHit(t,terms){
+    if(!terms)return -1;
+    var list=terms.split("|");
+    for(var i=0;i<list.length;i++){
+      var needle=" "+list[i].trim()+" ";
+      var at=t.indexOf(needle);
+      if(at>-1)return at;
+      /* plurals and close variants: "pupusas", "kebabs", "dumplings" */
+      at=t.indexOf(" "+list[i].trim()+"s ");
+      if(at>-1)return at;
+    }
+    return -1;
+  }
+  function isNegated(t,at){
+    var before=t.slice(Math.max(0,at-34),at+1);
+    return /\b(not|no|never|without|except|skip|hate|dislike|avoid|but not|anything but|everything but|dont want|do not want|dont like|do not like|not feeling|tired of|bored of|sick of|over)\s+(any\s+|more\s+|the\s+)?$/.test(before)
+      || /\b(anything|everything|something)\s+but\s+$/.test(before);
+  }
+  function detectCuisines(t){
+    var explicit=[],byDish=[],excluded=[];
+    cuisineKB.forEach(function(c){
+      var at=termHit(t,c.match),kind="explicit";
+      if(at<0){at=termHit(t,c.terms);kind="dish";}
+      if(at<0)return;
+      if(isNegated(t,at)){excluded.push(c);return;}
+      (kind==="explicit"?explicit:byDish).push({c:c,at:at});
+    });
+    var chosen=explicit.length?explicit:byDish;
+    chosen.sort(function(a,b){return a.at-b.at;});
+    var list=chosen.map(function(x){return x.c;});
+    /* A specific place beats its region: "Nigerian African food" is Nigerian */
+    var generic={asian:1,african:1,westafrican:1,mediterranean:1,middleeastern:1,latin:1,european:1,caribbean:1,american:1,different:1};
+    if(list.length>1&&list.some(function(c){return !generic[c.id];}))
+      list=list.filter(function(c){return !generic[c.id];});
+    /* Sushi and ramen are Japanese cravings with sharper picks */
+    if(list.length>1)list=list.filter(function(c){
+      if(c.id==="japanese"&&list.some(function(x){return x.id==="sushi"||x.id==="ramen";}))return false;
+      if(c.id==="barbecue"&&list.some(function(x){return x.id==="korean"||x.id==="brazilian"||x.id==="argentinian";}))return false;
+      if(c.id==="curry"&&list.length>1)return false;
+      return true;
+    });
+    var seen={},out=[];
+    list.forEach(function(c){if(!seen[c.id]){seen[c.id]=1;out.push(c);}});
+    return {cuisines:out.slice(0,3),excluded:excluded};
+  }
+  function restaurantById(id){
+    for(var i=0;i<dfwRestaurants.length;i++)if(dfwRestaurants[i].id===id)return dfwRestaurants[i];
+    return null;
+  }
+  function cuisineAck(list){
+    return list.map(function(c){
+      if(c.picks.length){
+        var names=c.picks.slice(0,2).map(function(id){
+          var r=restaurantById(id);return r?r.name+" in "+r.dfw_cities[0]:"";
+        }).filter(Boolean).join(" and ");
+        return c.label+" \u2014 now we are talking: "+c.dishes+". I have the real thing in my DFW set"
+          +(names?" ("+names+(c.picks.length>2?", and more":"")+")":"")+", so I will keep the match "+c.label+".";
+      }
+      return c.label+" \u2014 "+c.dishes+". I know that food and I respect the craving, but I do not have a verified "
+        +c.label+" spot in my DFW set yet, and I will not pretend somewhere else is "+c.label
+        +". I will show you the closest flavor neighbors, labeled honestly.";
+    }).join(" ")+" ";
+  }
+
   var chatSteps=[
     {key:"craving",avatar:"burger",
-     q:"Hey, I\u2019m Benny. What would you like to eat tonight? A craving is great \u2014 and \u201cI\u2019m just hungry\u201d works too.",
-     chips:[["I\u2019m just hungry","hungry"],["Pizza","pizza"],["Tacos","tacos"],["Barbecue","barbecue"],["Burgers","burger"],["Sushi","sushi"],["Comfort food","comfort"],["Something different","different"]]},
+     q:"Hey, I\u2019m Benny. What are you hungry for tonight? Name any country, culture, or dish \u2014 Nigerian jollof, Turkish k\u00fcnefe, Ethiopian injera, Filipino sisig, pupusas, momo \u2014 or just say \u201cI\u2019m hungry.\u201d I actually listen now.",
+     chips:[["I\u2019m just hungry","hungry"],["Pizza","pizza"],["Tacos","mexican"],["Barbecue","barbecue"],["Burgers","burger"],["Sushi","sushi"],["Comfort food","southern"],["Something different","different"]]},
     {key:"city",avatar:"taco",
      q:"Tilly here! Where in Dallas\u2013Fort Worth are you starting from tonight?",
      chips:[["Dallas","Dallas"],["Fort Worth","Fort Worth"],["Arlington","Arlington"],["Frisco or Plano","Frisco"],["Somewhere else in DFW","anywhere"]]},
@@ -1183,8 +1744,9 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
     return row;
   }
   function botSay(text,avatar,done){
-    if(!avatarBig.innerHTML||(avatar&&avatar!==currentAvatar))setAvatar(avatar||currentAvatar);
-    avatarBig.classList.add("talking");
+    if(!avatarBig.querySelector("svg")||(avatar&&avatar!==currentAvatar))setAvatar(avatar||currentAvatar);
+    avatarBig.classList.add("thinking");
+    if(window.__hostThought&&text.length>40)window.__hostThought("\u2026",700);
     var row=document.createElement("div"); row.className="msg bot";
     var av=document.createElement("div"); av.className="msg-avatar"; av.setAttribute("aria-hidden","true");
     av.innerHTML=foodArt[avatar||currentAvatar]();
@@ -1193,7 +1755,9 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
     row.appendChild(av); row.appendChild(bubble); chatLog.appendChild(row); scrollChat();
     var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTimeout(function(){
-      avatarBig.classList.remove("talking");
+      avatarBig.classList.remove("thinking");
+      avatarBig.classList.add("talking");
+      setTimeout(function(){avatarBig.classList.remove("talking");},reduced?60:Math.max(900,Math.min(3200,text.length*22)));
       bubble.innerHTML="";
       var small=document.createElement("small");
       small.textContent=hosts[avatar||currentAvatar].name; bubble.appendChild(small);
@@ -1220,7 +1784,14 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
         if(busy)return;
         addMsg("user",chip[0]);
         answers[step.key]=chip[1];
-        if(acks[step.key]&&acks[step.key][chip[1]])pendingAck=acks[step.key][chip[1]];
+        if(step.key==="craving"&&cuisineById[chip[1]]){
+          chatMemory.cuisines=[cuisineById[chip[1]]];
+          pendingAck=cuisineAck(chatMemory.cuisines);
+          avatarBig.classList.remove("surprised"); void avatarBig.offsetWidth;
+          avatarBig.classList.add("surprised");
+          if(window.__hostParticles)window.__hostParticles(12);
+        }
+        if(!pendingAck&&acks[step.key]&&acks[step.key][chip[1]])pendingAck=acks[step.key][chip[1]];
         react(step.key,chip[1]);
         advance();
       });
@@ -1234,7 +1805,7 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
     avatarBig.classList.add(value==="spicy"?"spicy-shake":"happy");
   }
   var acks={
-    craving:{hungry:"Perfect, a blank canvas. ",pizza:"A classic. ",tacos:"Excellent instincts. ",barbecue:"Say less. ",burger:"I may be biased, but great choice. ",sushi:"Refined. ",comfort:"Comfort it is. ",different:"Adventurous \u2014 I like it. "},
+    craving:{hungry:"Perfect, a blank canvas. ",pizza:"A classic. ",mexican:"Excellent instincts. ",barbecue:"Say less. ",burger:"I may be biased, but great choice. ",sushi:"Refined. ",southern:"Comfort it is. ",different:"Adventurous \u2014 I like it. "},
     seasoning:{spicy:"Heat noted \u2014 Ned is fanning himself already. ",kick:"A little kick, got it. ",mild:"Gentle and easy. ",savory:"Smoky and savory. "}
   };
   var pendingAck="";
@@ -1248,86 +1819,199 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
     },window.matchMedia("(prefers-reduced-motion: reduce)").matches?20:340);
   }
 
+  var dfwCities=["Fort Worth","Grand Prairie","Cedar Hill","North Richland Hills","Trophy Club","Flower Mound","Dallas","Arlington","Plano","Frisco","Irving","Richardson","Carrollton","Garland","Addison","Denton","Southlake","Grapevine","Lewisville","Hurst","Mansfield","Coppell","Rockwall","Wylie","Burleson","Roanoke","Weatherford","Keller","McKinney","Allen","Mesquite","Euless","Bedford","Colleyville","Prosper","Celina","Little Elm","The Colony","Farmers Branch","University Park","Highland Park","Oak Cliff","Bishop Arts","Deep Ellum","Las Colinas","Saginaw","Burleson","Granbury","Sanger","Azle","Benbrook","Haltom City","Watauga","Grapevine"];
   function parseText(raw){
-    var t=" "+raw.toLowerCase().replace(/[\u2019']/g,"")+" ";
-    var found={};
-    if(/pizza/.test(t))found.craving="pizza";
-    else if(/taco|tex.?mex|mexican/.test(t))found.craving="tacos";
-    else if(/barbecue|bbq|brisket|ribs|smoked/.test(t))found.craving="barbecue";
-    else if(/burger/.test(t))found.craving="burger";
-    else if(/sushi|roll|japanese/.test(t))found.craving="sushi";
-    else if(/comfort|fried chicken|chicken.fried|southern/.test(t))found.craving="comfort";
-    else if(/thai|vietnamese|curry|noodle|different|new|adventur/.test(t))found.craving="different";
-    else if(/hungry|anything|whatever|surprise|dont know|not sure|idk|eat/.test(t))found.craving="hungry";
-    if(/fort worth/.test(t))found.city="Fort Worth";
-    else if(/arlington/.test(t))found.city="Arlington";
-    else if(/frisco|plano/.test(t))found.city="Frisco";
-    else if(/dallas/.test(t))found.city="Dallas";
-    else if(/southlake/.test(t))found.city="Southlake";
-    else if(/grapevine/.test(t))found.city="Grapevine";
-    else if(/addison/.test(t))found.city="Addison";
-    else if(/denton/.test(t))found.city="Denton";
-    else if(/garland/.test(t))found.city="Garland";
-    else if(/carrollton/.test(t))found.city="Carrollton";
-    if(/close|nearby|near me|not far|short drive|stay local/.test(t))found.drive=/short/.test(t)?"short":"close";
-    else if(/across|far|drive anywhere|worth it|best match|anywhere/.test(t))found.drive="far";
-    if(/delivery|delivered|bring it/.test(t))found.service="delivery";
-    else if(/take ?out|pick ?up|to go/.test(t))found.service="take out";
-    else if(/sit in|dine|sit down|table|restaurant|go out/.test(t))found.service="sit in";
-    if(/very spicy|bring the heat|hot|spicy|heat/.test(t))found.seasoning=/little|bit|mildly|kick/.test(t)?"kick":"spicy";
-    else if(/kick/.test(t))found.seasoning="kick";
-    else if(/mild|not spicy|no spice|gentle/.test(t))found.seasoning="mild";
-    else if(/smoky|savory|seasoned/.test(t))found.seasoning="savory";
-    if(/soup|bowl|curry|noodle|warm/.test(t))found.form="bowl";
-    else if(/finger|hands|shareable/.test(t))found.form="finger";
-    else if(/simple|easy|quick|no fuss/.test(t))found.form="simple";
-    else if(/hearty|big|filling|plate|feast|starving/.test(t))found.form="hearty";
-    else if(/light|healthy|fresh/.test(t))found.form="light";
-    if(/date/.test(t))found.vibe="date";
-    else if(/family|group|friends|kids|everyone/.test(t))found.vibe="group";
-    else if(/patio|outside|rooftop|weather/.test(t))found.vibe="patio";
-    else if(/casual|relax|chill|easygoing/.test(t))found.vibe="casual";
+    var t=normalizeText(raw);
+    var found={fields:{},cuisines:[],excluded:[],diet:[],budget:null,occasion:[],notes:[]};
+    var detected=detectCuisines(t);
+    found.cuisines=detected.cuisines;
+    found.excluded=detected.excluded;
+    if(found.cuisines.length)found.fields.craving=found.cuisines[0].id;
+    else if(/\b(just hungry|im hungry|i am hungry|hungry|anything|whatever|you pick|you choose|decide for me|dont know|do not know|not sure|idk|no idea|feed me|starving|famished|dinner idea|restaurant recommendation|recommend something)\b/.test(t)
+      && !found.excluded.length)found.fields.craving="hungry";
+    if(found.excluded.length&&!found.cuisines.length)found.fields.craving="hungry";
+    for(var i=0;i<dfwCities.length;i++){
+      if(t.indexOf(" "+dfwCities[i].toLowerCase()+" ")>-1){
+        found.fields.city={"Oak Cliff":"Dallas","Bishop Arts":"Dallas","Deep Ellum":"Dallas","Las Colinas":"Irving","University Park":"Dallas","Highland Park":"Dallas"}[dfwCities[i]]||dfwCities[i];
+        break;
+      }
+    }
+    if(/\b(dfw|metroplex|anywhere|somewhere else|no city|doesnt matter where)\b/.test(t)&&!found.fields.city)found.fields.city="anywhere";
+    if(/\b(across dfw|across town|far|drive anywhere|worth the drive|worth it|best match|road trip|long drive|45 minutes|an hour|hour drive)\b/.test(t))found.fields.drive="far";
+    else if(/\b(short drive|20 minutes|25 minutes|30 minutes|half hour|not too far|a little drive)\b/.test(t))found.fields.drive="short";
+    else if(/\b(close|nearby|near me|not far|stay local|around here|in my area|10 minutes|15 minutes|walking|walkable)\b/.test(t))found.fields.drive="close";
+    if(/\b(delivery|delivered|bring it|doordash|uber eats|grubhub|to my house|at home)\b/.test(t))found.fields.service="delivery";
+    else if(/\b(take out|takeout|pick up|pickup|to go|carry out|carryout|grab and go)\b/.test(t))found.fields.service="take out";
+    else if(/\b(sit in|sit down|dine in|dining in|table|go out|eat out|eat there|restaurant table|reservation|book a table)\b/.test(t))found.fields.service="sit in";
+    if(/\b(not spicy|no spice|no heat|mild|gentle|cant handle spice|cannot handle spice|zero spice|plain)\b/.test(t))found.fields.seasoning="mild";
+    else if(/\b(little kick|bit of kick|some kick|mildly spicy|medium spicy|medium heat|a kick|some heat|little heat|little spicy|bit spicy)\b/.test(t))found.fields.seasoning="kick";
+    else if(/\b(very spicy|extra spicy|bring the heat|spicy|spice|hot sauce|chili|chile|peppers|fire|burn|habanero|scotch bonnet|berbere heat|heat)\b/.test(t))found.fields.seasoning="spicy";
+    else if(/\b(smoky|smokey|savory|savoury|seasoned|well seasoned|charcoal|grilled|off the grill)\b/.test(t))found.fields.seasoning="savory";
+    if(/\b(soup|stew|bowl|broth|warm bowl|cozy bowl|pho|ramen|noodle soup)\b/.test(t))found.fields.form="bowl";
+    else if(/\b(finger food|eat with my hands|with my hands|hands|shareable|sharing|small plates|tapas|snacks|appetizers)\b/.test(t))found.fields.form="finger";
+    else if(/\b(simple|easy|quick|no fuss|low key|lowkey|casual bite|light bite|not a production|in and out)\b/.test(t))found.fields.form="simple";
+    else if(/\b(hearty|big plate|filling|feast|starving|huge|large portions|big portions|all you can eat|ayce|buffet|full plate|proper meal)\b/.test(t))found.fields.form="hearty";
+    else if(/\b(light|healthy|fresh|clean eating|salad|not heavy|lean)\b/.test(t))found.fields.form="light";
+    if(/\b(date night|date|anniversary|romantic|girlfriend|boyfriend|wife|husband|partner|valentine)\b/.test(t))found.fields.vibe="date";
+    else if(/\b(family|group|friends|kids|children|everyone|birthday|celebration|team|coworkers|co workers|parents|mom|dad|mother|father|party of|big group|large group)\b/.test(t))found.fields.vibe="group";
+    else if(/\b(patio|outside|outdoor|rooftop|terrace|garden|al fresco)\b/.test(t))found.fields.vibe="patio";
+    else if(/\b(casual|relax|relaxed|chill|easygoing|laid back|solo|by myself|alone|just me|quiet)\b/.test(t))found.fields.vibe="casual";
+    [["vegetarian",/\b(vegetarian|veggie|no meat|meatless)\b/],["vegan",/\b(vegan|plant based)\b/],
+     ["halal",/\b(halal|zabiha)\b/],["kosher",/\b(kosher)\b/],
+     ["gluten-free",/\b(gluten free|glutenfree|celiac|coeliac)\b/],
+     ["no pork",/\b(no pork|dont eat pork|do not eat pork|pork free)\b/],
+     ["no beef",/\b(no beef|dont eat beef|do not eat beef)\b/],
+     ["dairy-free",/\b(dairy free|lactose)\b/],
+     ["nut allergy",/\b(nut allergy|peanut allergy|allergic to nuts)\b/],
+     ["shellfish allergy",/\b(shellfish allergy|allergic to shellfish)\b/]
+    ].forEach(function(pair){if(pair[1].test(t))found.diet.push(pair[0]);});
+    if(/\b(cheap|affordable|budget|inexpensive|not expensive|low cost|save money|under \d+|value)\b/.test(t))found.budget="budget";
+    else if(/\b(fancy|upscale|splurge|fine dining|special occasion|impress|expensive|nice restaurant|celebrate big)\b/.test(t))found.budget="splurge";
+    [["kids",/\b(kids|children|toddler|baby)\b/],["birthday",/\b(birthday)\b/],
+     ["anniversary",/\b(anniversary)\b/],["solo",/\b(solo|by myself|alone|just me)\b/],
+     ["late night",/\b(late night|late|midnight|after work|open late)\b/],
+     ["work dinner",/\b(work dinner|business|clients|coworkers|co workers|boss)\b/],
+     ["first time",/\b(first time|never tried|never had|new to|beginner)\b/],
+     ["authentic",/\b(authentic|real deal|traditional|like home|taste of home|home cooking|grandma|grandmother|mama)\b/]
+    ].forEach(function(pair){if(pair[1].test(t))found.occasion.push(pair[0]);});
     return found;
+  }
+  function extraAck(found){
+    var bits=[];
+    if(found.excluded.length)bits.push("No "+found.excluded.map(function(c){return c.label;}).join(" or ")+" \u2014 crossed off the list.");
+    if(found.diet.length)bits.push("Noted: "+found.diet.join(", ")+". I will favor spots in my set known for those options where I actually know it, and you should still confirm with the restaurant \u2014 allergies especially.");
+    if(found.budget==="budget")bits.push("Budget in mind. My set does not carry live prices, so I will steer away from the splurge rooms and you can check the menu before you go.");
+    if(found.budget==="splurge")bits.push("A nicer room, then.");
+    if(found.occasion.indexOf("first time")>-1)bits.push("First time? I will keep the order friendly and tell you what the food actually is.");
+    if(found.occasion.indexOf("authentic")>-1)bits.push("Authentic matters here \u2014 no fusion stand-ins passed off as the real thing.");
+    if(found.occasion.indexOf("late night")>-1)bits.push("Late night noted; hours change, so check the restaurant before you drive.");
+    return bits.length?bits.join(" ")+" ":"";
+  }
+  /* Questions get answers, not a silent march to the next scripted line */
+  function questionIntent(raw,t,found){
+    var asks=/\?|\b(what|who|where|when|why|how|can you|could you|do you|are you|is there|tell me|explain)\b/.test(String(raw).toLowerCase())||/\b(what|who|where|when|why|how)\b/.test(t);
+    if(/^\s*(hi|hey|hello|yo|sup|good morning|good afternoon|good evening|hola|salam|assalamu alaikum|namaste|konnichiwa|annyeong|bonjour|ciao|merhaba|ndewo|bawo|jambo|shalom|xin chao|sawadee|kumusta|privet)\b/.test(t)&&!found.cuisines.length&&t.trim().split(" ").length<=5)
+      return {text:"Hey! Good to see you. I am Benny \u2014 I take cravings seriously, wherever in the world they come from. "};
+    if(/\b(thank you|thanks|appreciate|great job|good job|love it|awesome|perfect)\b/.test(t)&&!found.cuisines.length)
+      return {text:"Any time. Feeding people well is the whole job. ",mood:"dance"};
+    if(/\b(who are you|your name|what are you|are you benny)\b/.test(t))
+      return {text:"I am Benny the Burger, first host of this dinner chat. Tilly, Pippa, Ned, Suki, and Duke help me ask the questions. "};
+    if(/\b(are you ai|are you an ai|chatgpt|gemini|artificial intelligence|language model|real person|are you real|robot|bot)\b/.test(t))
+      return {text:"Honest answer: I am not a live AI model and I am not calling one. I am hand-built into this page \u2014 a cuisine knowledge base covering countries and dishes from every continent, a verified set of DFW restaurants, and matching logic that listens to what you type. When I do not have a verified spot for a cuisine, I say so instead of making one up. "};
+    if(/\b(what can you do|how does this work|how do you work|help|what do you know|which cuisines|what cuisines|what food do you know|options|menu of cuisines)\b/.test(t)&&!found.cuisines.length)
+      return {text:"Type the way you talk. I recognize countries, cultures, and dishes \u2014 Nigerian jollof, Turkish kunefe, Ethiopian injera, Filipino sisig, Salvadoran pupusas, Nepali momo, Persian tahdig, Jamaican oxtails, and a lot more \u2014 plus your city, drive, spice level, budget, dietary needs, and things you do not want. Try one sentence: \u201cSpicy Ethiopian in Dallas, sit in, with friends.\u201d "};
+    if(/\b(joke|make me laugh|funny)\b/.test(t))
+      return {text:"Why did the burger go to the gym? He wanted better buns. I will be here all week \u2014 try the veal, or better, tell me a craving. ",mood:"dance"};
+    if(/\b(open now|hours|what time|when does it open|when do they close|still open)\b/.test(t))
+      return {text:"I do not carry live hours, and they change \u2014 I will not guess and send you to a locked door. Every match I give you links to the restaurant\u2019s own site so you can confirm tonight. "};
+    if(/\b(reservation|book a table|book it|reserve|order for me|place an order|call them)\b/.test(t)&&asks)
+      return {text:"I cannot book or order for you from this page \u2014 no pretending otherwise. I will get you the right restaurant and its own website, and you take it from there. "};
+    if(/\b(how much|prices|price|cost|expensive is it)\b/.test(t)&&asks&&!found.budget)
+      return {text:"My set does not carry live menu prices, so I will not invent a number. Tell me \u201cbudget\u201d or \u201csplurge\u201d and I will steer the match that way, then check the restaurant\u2019s menu. "};
+    if(/\b(address|where is it|directions|parking|phone number)\b/.test(t)&&asks)
+      return {text:"I match by city and link every pick to the restaurant\u2019s own site for the exact address, parking, and phone \u2014 fresher than anything I could hard-code. "};
+    if(/\b(ediomo|mbosowo|saints|okta|entra|iam|identity|hire|hiring|resume|linkedin|contact|email|mcp|certifications|experience)\b/.test(t))
+      return {text:"Switching hats for a second: Ediomo Mbosowo is an IAM engineer \u2014 Okta Certified Administrator and Professional, hands-on with Microsoft Entra ID in the enterprise, and mastering MCP with Okta. His CIAM diagrams, experience, and credentials are all on this page, and he is at embosowo@me.com. I am the dinner demo; he is the hire. "};
+    if(/\b(weather|news|stock|spx|bitcoin|sports|score|traffic|time is it|date today)\b/.test(t))
+      return {text:"That is outside my kitchen, and I do not have live data on this page \u2014 I would rather say that than guess. Dinner in DFW, though? That I know. "};
+    if(asks&&found.cuisines.length&&/\b(what is|whats|what s|tell me about|explain|describe|what does|what do people eat|never tried|first time|what should i order|what to order)\b/.test(t)
+      &&!/\b(want|craving|feel like|looking for|find|get me|i need|lets|let s|tonight|dinner|eat)\b/.test(t)){
+      var c=found.cuisines[0];
+      chatMemory.pendingCuisine=c;
+      return {text:c.label+" food: "+c.dishes+". "
+        +(c.picks.length?"And yes, I have the real thing in DFW \u2014 "+c.picks.map(function(id){var r=restaurantById(id);return r?r.name+" ("+r.dfw_cities[0]+")":"";}).filter(Boolean).join(", ")+". "
+          :"I do not have a verified "+c.label+" spot in my DFW set yet, so I would show labeled flavor neighbors rather than fake it. ")
+        +"Want me to make "+c.label+" tonight\u2019s craving? Say yes, or name something else. ",hold:true};
+    }
+    return null;
   }
 
   function scoreRestaurant(r){
     var p=foodProfile[r.id], score=0, why=[];
-    if(answers.craving&&answers.craving!=="hungry"&&p.craving.indexOf(answers.craving)>-1){
-      score+=7; why.push("it answers the craving directly");
+    var exact=[],near=[];
+    chatMemory.cuisines.forEach(function(c){
+      if(c.picks.indexOf(r.id)>-1)exact.push(c);
+      else if(c.near.indexOf(r.id)>-1)near.push(c);
+    });
+    if(exact.length){score+=34;why.push("it really cooks "+exact.map(function(c){return c.label;}).join(" and ")+" food \u2014 no stand-in");}
+    else if(near.length){score+=9;why.push("a flavor neighbor to "+near.map(function(c){return c.label;}).join(" and ")+", labeled as a neighbor, not the real thing");}
+    if(!chatMemory.cuisines.length&&answers.craving&&answers.craving!=="hungry"&&p.craving.indexOf(answers.craving)>-1){
+      score+=12; why.push("it answers the craving directly");
     }
+    chatMemory.excluded.forEach(function(c){
+      if(c.picks.indexOf(r.id)>-1||p.craving.indexOf(c.id)>-1)score-=60;
+    });
+    (p.tags||[]).forEach(function(tag){
+      if(chatMemory.diet.indexOf(tag)>-1){score+=8;why.push("known in my set for "+tag+" options");}
+      if(tag==="splurge"&&chatMemory.budget==="budget")score-=14;
+      if(tag==="splurge"&&chatMemory.budget==="splurge"){score+=7;why.push("the nicer room you asked for");}
+    });
     if(answers.city&&answers.city!=="anywhere"){
       var here=r.dfw_cities.indexOf(answers.city)>-1;
-      if(here){score+=answers.drive==="close"?9:answers.drive==="short"?6:3;why.push("it has a "+answers.city+" location in the set");}
-      else if(answers.drive==="close")score-=9;
+      if(here){score+=answers.drive==="close"?11:answers.drive==="short"?7:4;why.push("it has a "+answers.city+" location in the set");}
+      else if(answers.drive==="close")score-=8;
       else if(answers.drive==="short")score-=3;
     }
     if(answers.seasoning&&p.seasoning.indexOf(answers.seasoning)>-1){
-      score+=4; why.push({spicy:"there is real heat on the menu idea",kick:"it can give you a little kick",mild:"it keeps things gentle",savory:"smoky, savory is the whole point"}[answers.seasoning]);
+      score+=4; why.push({spicy:"there is real heat available",kick:"it can give you a little kick",mild:"it can keep things gentle",savory:"smoky and savory is the point"}[answers.seasoning]);
     }
     if(answers.form&&p.form.indexOf(answers.form)>-1){
-      score+=5; why.push({finger:"proper finger food",bowl:"the closest warm-bowl comfort in the set",simple:"simple, no big production",hearty:"a properly hearty plate",light:"it keeps dinner light"}[answers.form]);
+      score+=5; why.push({finger:"proper food for your hands or sharing",bowl:"a warm bowl or stew at the center",simple:"simple, no big production",hearty:"a properly hearty plate",light:"it can keep dinner light"}[answers.form]);
     }
     if(answers.vibe&&p.vibe.indexOf(answers.vibe)>-1){
       score+=3; why.push({casual:"easy and casual",date:"it suits a date night",group:"it works for a family or group",patio:"a patio is part of the appeal"}[answers.vibe]);
     }
-    return {r:r,score:score,why:why};
+    return {r:r,score:score,why:why,exact:exact,near:near};
   }
   function finish(){
     updateProgress();
-    var ranked=dfwRestaurants.map(scoreRestaurant).sort(function(a,b){return b.score-a.score;});
-    var best=ranked[0];
+    var all=dfwRestaurants.map(scoreRestaurant).sort(function(a,b){return b.score-a.score;});
+    var wanted=chatMemory.cuisines;
+    var exact=all.filter(function(x){return x.exact.length;});
+    var near=all.filter(function(x){return !x.exact.length&&x.near.length;});
+    var cardsData=[],headline;
+    var labels=wanted.map(function(c){return c.label;}).join(" and ");
+    if(wanted.length&&exact.length){
+      cardsData=exact.slice(0,3).map(function(x,i){
+        return {item:x,tag:i===0?"Tonight\u2019s best "+labels+" match":"Also really "+labels};
+      });
+      if(cardsData.length<3)near.slice(0,3-cardsData.length).forEach(function(x){
+        cardsData.push({item:x,tag:"Flavor neighbor \u2014 not "+labels});
+      });
+      headline="Duke here, fresh off the smoker. You asked for "+labels+", so "+labels+" is what leads: "
+        +exact[0].r.name+" in "+exact[0].r.dfw_cities[0]+".";
+      if(answers.city&&answers.city!=="anywhere"&&exact[0].r.dfw_cities.indexOf(answers.city)<0)
+        headline+=" Honest geography: my verified "+labels+" spots are not in "+answers.city+" itself, so this is the real food with a drive attached \u2014 I chose the cuisine over pretending.";
+    }else if(wanted.length){
+      cardsData=(near.length?near:all).slice(0,3).map(function(x){
+        return {item:x,tag:"Closest flavor neighbor \u2014 not "+labels};
+      });
+      headline="Duke here, and I will be straight with you: I do not have a verified "+labels
+        +" restaurant in my DFW set yet, so there is no honest \u201cbest "+labels+" match\u201d to give you. "
+        +"What I can do is show the closest flavor neighbors for "+wanted.map(function(c){return c.dishes;}).join("; ")
+        +" \u2014 each card says exactly what it is and is not.";
+    }else{
+      cardsData=all.slice(0,3).map(function(x,i){
+        return {item:x,tag:i===0?"Tonight\u2019s best match":"Strong backup"};
+      });
+      headline="Duke here, fresh off the smoker, and the table has voted. Tonight\u2019s best match is "+all[0].r.name+".";
+    }
     var serviceNote=(answers.service&&answers.service!=="any")
       ? " You asked for "+({"sit in":"a sit-in dinner","take out":"takeout","delivery":"delivery"}[answers.service]||answers.service)+" \u2014 check the restaurant\u2019s site to confirm that option and tonight\u2019s hours, since those change."
       : " Confirm tonight\u2019s hours on the restaurant\u2019s site before you head out.";
-    botSay("Duke here, fresh off the smoker, and the table has voted. Tonight\u2019s best match is "+best.r.name+"."+serviceNote,"drumstick",function(){
-      setAvatar(foodProfile[best.r.id].avatar,"celebrate");
+    if(chatMemory.diet.length)serviceNote+=" And confirm "+chatMemory.diet.join(", ")+" directly with the kitchen.";
+    var lead=pendingAck; pendingAck="";
+    botSay(lead+headline+serviceNote,"drumstick",function(){
+      setAvatar(foodProfile[cardsData[0].item.r.id].avatar,"celebrate");
+      if(window.__hostParticles)window.__hostParticles(26);
       var row=document.createElement("div"); row.className="msg bot"; row.style.maxWidth="100%";
       var cards=document.createElement("div"); cards.className="result-cards";
-      ranked.slice(0,3).forEach(function(item,i){
+      cardsData.forEach(function(entry,i){
+        var item=entry.item;
         var card=document.createElement("article");
-        card.className="result-card"+(i===0?" best":"");
+        card.className="result-card"+(i===0&&(!wanted.length||exact.length)?" best":"");
         var small=document.createElement("small");
-        small.textContent=i===0?"Tonight\u2019s best match":"Strong backup";
+        small.textContent=entry.tag;
         var name=document.createElement("b"); name.textContent=item.r.name;
         var meta=document.createElement("p"); meta.className="r-meta";
         meta.textContent=item.r.cuisine+" \u00b7 "+item.r.dfw_cities.slice(0,3).join(", ")+(item.r.dfw_cities.length>3?" + more DFW locations":"");
@@ -1335,7 +2019,7 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
         card.appendChild(small); card.appendChild(name); card.appendChild(meta); card.appendChild(idea);
         if(item.why.length){
           var why=document.createElement("p"); why.className="r-why";
-          why.textContent="Why you: "+item.why.slice(0,3).join("; ")+".";
+          why.textContent="Why you: "+item.why.slice(0,4).join("; ")+".";
           card.appendChild(why);
         }
         var link=document.createElement("a");
@@ -1350,11 +2034,17 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
       again.type="button"; again.className="chat-chip"; again.textContent="Ask the food again";
       again.addEventListener("click",startChat);
       chatChips.appendChild(again);
+      var other=document.createElement("button");
+      other.type="button"; other.className="chat-chip"; other.textContent="Try another culture";
+      other.addEventListener("click",function(){
+        startChat();
+        setTimeout(function(){chatInput.focus();},60);
+      });
+      chatChips.appendChild(other);
     });
   }
-
   function startChat(){
-    answers={}; busy=true; pendingAck="";
+    answers={}; busy=true; pendingAck=""; chatMemory=freshMemory();
     chatLog.innerHTML=""; chatChips.innerHTML=""; updateProgress();
     var step=chatSteps[0];
     botSay(step.q,step.avatar,function(){busy=false;showChips(step);});
@@ -1364,54 +2054,281 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
     var raw=chatInput.value.trim();
     if(!raw||busy)return;
     chatInput.value="";
+    avatarBig.classList.remove("listening");
     addMsg("user",raw);
+    var t=normalizeText(raw);
     var step=nextStep();
-    if(!step){botSay("That match is already on the table \u2014 tap \u201cAsk the food again\u201d and we will run a fresh round.",currentAvatar);return;}
-    var found=parseText(raw);
-    var used=false;
-    Object.keys(found).forEach(function(k){
-      if(!(k in answers)){answers[k]=found[k];used=true;}
-    });
-    if(!used){
-      /* Never trap anyone: an unrecognized answer still moves dinner forward */
-      answers[step.key]={craving:"hungry",city:"anywhere",drive:"far",service:"any",seasoning:"kick",form:"simple",vibe:"casual"}[step.key];
-      pendingAck="Got it \u2014 I will keep that in mind. ";
-    }else if(acks[step.key]&&acks[step.key][answers[step.key]]){
-      pendingAck=acks[step.key][answers[step.key]];
+    if(!step){
+      /* Even after a match, a new craving starts a real new round */
+      var again=parseText(raw);
+      if(again.cuisines.length||again.fields.craving){
+        var keep=again;
+        answers={}; chatMemory=freshMemory(); updateProgress();
+        step=chatSteps[0];
+        pendingAck="New craving, new round \u2014 I cleared the table. ";
+        applyFound(keep,step);
+        advance(); return;
+      }
+      var doneIntent=questionIntent(raw,t,again);
+      busy=true;
+      botSay((doneIntent?doneIntent.text:"That match is on the table. Name another country, cuisine, or dish and I will run a fresh round around it \u2014 or tap \u201cAsk the food again.\u201d"),currentAvatar,function(){busy=false;});
+      return;
     }
-    react(step.key,answers[step.key]);
+    /* Yes / no to "want me to make that tonight's craving?" */
+    if(chatMemory.pendingCuisine&&/^\s*(yes|yeah|yep|yup|sure|please|ok|okay|lets do it|let s do it|do it|sounds good|absolutely|definitely)\b/.test(t)){
+      var chosen=chatMemory.pendingCuisine; chatMemory.pendingCuisine=null;
+      chatMemory.cuisines=[chosen]; answers.craving=chosen.id;
+      pendingAck=cuisineAck([chosen]);
+      react("craving",chosen.id); avatarBig.classList.add("surprised");
+      advance(); return;
+    }
+    if(chatMemory.pendingCuisine&&/^\s*(no|nope|nah|not tonight|maybe later)\b/.test(t)){
+      chatMemory.pendingCuisine=null;
+      pendingAck="Fair enough \u2014 knowledge for another night. ";
+      advance(); return;
+    }
+    var found=parseText(raw);
+    var intent=questionIntent(raw,t,found);
+    if(intent&&intent.hold){
+      busy=true; chatChips.innerHTML="";
+      avatarBig.classList.add("surprised");
+      botSay(intent.text,currentAvatar,function(){
+        busy=false; var s=nextStep(); if(s)showChips(s);
+      });
+      return;
+    }
+    var used=applyFound(found,step);
+    if(intent){
+      pendingAck=intent.text+pendingAck;
+      if(intent.mood){avatarBig.classList.remove("dance");void avatarBig.offsetWidth;avatarBig.classList.add(intent.mood);}
+      advance(); return;
+    }
+    if(!used){
+      /* The old Benny guessed here. This one asks, and shows his work. */
+      busy=true; chatChips.innerHTML="";
+      avatarBig.classList.add("thinking");
+      var heard=raw.length>72?raw.slice(0,72)+"\u2026":raw;
+      botSay("I heard \u201c"+heard+"\u201d \u2014 and I would rather ask than answer the wrong question. Is that a country or culture, a dish, a city, or a mood? I know things like Nigerian, Turkish, Ethiopian, Filipino, Persian, Jamaican, Nepali, Salvadoran, pupusas, momo, injera, and kunefe, and I understand \u201cspicy, in Dallas, no pork, budget, with friends.\u201d Try me in one sentence, or tap a quick answer below.",currentAvatar,function(){
+        busy=false; avatarBig.classList.remove("thinking");
+        var s=nextStep(); if(s)showChips(s);
+      });
+      return;
+    }
     advance();
   });
+  function applyFound(found,step){
+    var used=false, acksText="";
+    if(found.cuisines.length){
+      chatMemory.cuisines=found.cuisines;
+      chatMemory.pendingCuisine=null;
+      answers.craving=found.cuisines[0].id;
+      acksText+=cuisineAck(found.cuisines);
+      used=true;
+      avatarBig.classList.remove("surprised"); void avatarBig.offsetWidth;
+      avatarBig.classList.add("surprised");
+      if(window.__hostParticles)window.__hostParticles(12);
+      if(window.__hostThought)window.__hostThought(found.cuisines[0].label+"!");
+    }
+    found.excluded.forEach(function(c){
+      if(!chatMemory.excluded.some(function(x){return x.id===c.id;}))chatMemory.excluded.push(c);
+      used=true;
+    });
+    Object.keys(found.fields).forEach(function(k){
+      if(k==="craving"&&found.cuisines.length)return;
+      /* Typed words can change an earlier answer, not just fill blanks */
+      answers[k]=found.fields[k]; used=true;
+    });
+    found.diet.forEach(function(d){if(chatMemory.diet.indexOf(d)<0)chatMemory.diet.push(d);used=true;});
+    found.occasion.forEach(function(o){if(chatMemory.occasion.indexOf(o)<0)chatMemory.occasion.push(o);used=true;});
+    if(found.budget){chatMemory.budget=found.budget;used=true;}
+    acksText+=extraAck(found);
+    if(!acksText&&step&&acks[step.key]&&acks[step.key][answers[step.key]])acksText=acks[step.key][answers[step.key]];
+    if(used&&found.fields.city&&!found.cuisines.length)acksText=found.fields.city+" side, noted. "+acksText;
+    if(used&&found.fields.seasoning==="spicy"&&!found.cuisines.length)acksText="Heat it is \u2014 real heat, not Texas-chain heat. "+acksText;
+    pendingAck=acksText+pendingAck;
+    if(used)react(step?step.key:"craving",found.fields.seasoning||answers.craving);
+    return used;
+  }
   document.getElementById("chatRestart").addEventListener("click",function(){if(!busy)startChat();});
 
-  /* The host is alive: eyes follow the cursor, a tap makes it wave and spin */
+  /* The host is alive: 3D tilt and drift toward you, eyes that track,
+     listening while you type, thinking before answering, drag him and he
+     springs back, click tricks, particle bursts, and idle life */
   (function livingAvatar(){
     var shell=avatarBig.closest(".api-shell");
-    if(window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var thought=document.createElement("span");
+    thought.className="host-thought"; thought.setAttribute("aria-hidden","true");
+    avatarBig.appendChild(thought);
+    var particles=document.createElement("span");
+    particles.className="avatar-particles"; particles.setAttribute("aria-hidden","true");
+    avatarBig.appendChild(particles);
+    var thoughtTimer=null;
+    window.__hostThought=function(text,ms){
+      thought.textContent=text; thought.classList.add("on");
+      clearTimeout(thoughtTimer);
+      thoughtTimer=setTimeout(function(){thought.classList.remove("on");},ms||1700);
+    };
+    window.__hostParticles=function(count){
+      if(reduced)return;
+      var colors=["#8ed3dd","#f6b73c","#e87a72","#7cb85e","#ffffff","#f2c66d"];
+      for(var i=0;i<(count||16);i++){
+        var p=document.createElement("i");
+        var angle=(Math.PI*2*i/(count||16))+(Math.random()*.5);
+        var dist=58+Math.random()*72;
+        p.style.setProperty("--px",(Math.cos(angle)*dist).toFixed(0)+"px");
+        p.style.setProperty("--py",(Math.sin(angle)*dist-26).toFixed(0)+"px");
+        p.style.setProperty("--pr",(Math.random()*320-160).toFixed(0)+"deg");
+        p.style.setProperty("--p",colors[i%colors.length]);
+        p.style.animationDelay=(Math.random()*.12).toFixed(2)+"s";
+        particles.appendChild(p);
+        (function(el){setTimeout(function(){el.remove();},1250);})(p);
+      }
+    };
+    /* setAvatar rewrites the stage, so keep the overlays attached */
+    var originalSetAvatar=setAvatar;
+    setAvatar=function(kind,mood){
+      originalSetAvatar(kind,mood);
+      avatarBig.appendChild(thought); avatarBig.appendChild(particles);
+    };
+    if(!reduced){
       shell.addEventListener("pointermove",function(event){
+        if(avatarBig.classList.contains("dragging"))return;
         var r=avatarBig.getBoundingClientRect();
-        var dx=Math.max(-1,Math.min(1,(event.clientX-(r.left+r.width/2))/320));
-        var dy=Math.max(-1,Math.min(1,(event.clientY-(r.top+r.height/2))/320));
-        avatarBig.style.setProperty("--look-x",(dx*4.5).toFixed(1)+"px");
-        avatarBig.style.setProperty("--look-y",(dy*3.2).toFixed(1)+"px");
-        avatarBig.style.setProperty("--lean",(dx*4).toFixed(1)+"deg");
+        var cx=r.left+r.width/2, cy=r.top+r.height/2;
+        var dx=Math.max(-1,Math.min(1,(event.clientX-cx)/340));
+        var dy=Math.max(-1,Math.min(1,(event.clientY-cy)/340));
+        var dist=Math.hypot(event.clientX-cx,event.clientY-cy);
+        var near=Math.max(0,1-dist/420);
+        avatarBig.style.setProperty("--look-x",(dx*5).toFixed(1)+"px");
+        avatarBig.style.setProperty("--look-y",(dy*3.6).toFixed(1)+"px");
+        avatarBig.style.setProperty("--lean",(dx*5).toFixed(1)+"deg");
+        avatarBig.style.setProperty("--drift-x",(dx*16).toFixed(1)+"px");
+        avatarBig.style.setProperty("--drift-y",(dy*9).toFixed(1)+"px");
+        avatarBig.style.setProperty("--tilt-y",(dx*17).toFixed(1)+"deg");
+        avatarBig.style.setProperty("--tilt-x",(-dy*12).toFixed(1)+"deg");
+        avatarBig.style.setProperty("--host-scale",(1+near*.07).toFixed(3));
       },{passive:true});
+      shell.addEventListener("pointerleave",function(){
+        ["--look-x","--look-y","--lean","--drift-x","--drift-y","--tilt-x","--tilt-y","--host-scale"]
+          .forEach(function(v){avatarBig.style.removeProperty(v);});
+      });
     }
-    avatarBig.style.cursor="pointer";
-    avatarBig.title="Say hi";
+    /* Listening: leans toward the keyboard and nods along as you type */
+    var lastNod=0;
+    chatInput.addEventListener("focus",function(){
+      avatarBig.classList.add("listening");
+      if(window.__hostThought)window.__hostThought("I\u2019m listening\u2026",1100);
+    });
+    chatInput.addEventListener("blur",function(){avatarBig.classList.remove("listening");});
+    chatInput.addEventListener("input",function(){
+      if(reduced)return;
+      var now=Date.now();
+      if(now-lastNod>620){
+        lastNod=now;
+        avatarBig.classList.remove("nod"); void avatarBig.offsetWidth;
+        avatarBig.classList.add("nod");
+      }
+      var detected=detectCuisines(normalizeText(chatInput.value)).cuisines;
+      if(detected.length)window.__hostThought(detected[0].label+"?",900);
+    });
+    /* Drag him anywhere; he stretches, then springs home */
+    var drag=null, moved=false;
+    avatarBig.style.cursor="grab";
+    avatarBig.title="Drag me, or click for a trick";
+    avatarBig.addEventListener("pointerdown",function(event){
+      drag={x:event.clientX,y:event.clientY}; moved=false;
+      avatarBig.setPointerCapture&&avatarBig.setPointerCapture(event.pointerId);
+    });
+    avatarBig.addEventListener("pointermove",function(event){
+      if(!drag||reduced)return;
+      var dx=event.clientX-drag.x, dy=event.clientY-drag.y;
+      if(Math.abs(dx)+Math.abs(dy)>7)moved=true;
+      if(!moved)return;
+      avatarBig.classList.add("dragging");
+      var stretch=1+Math.min(.16,Math.hypot(dx,dy)/700);
+      avatarBig.style.transform="translate("+dx+"px,"+dy+"px) rotate("+(dx/9).toFixed(1)+"deg) scale("+(2-stretch).toFixed(3)+","+stretch.toFixed(3)+")";
+      avatarBig.style.setProperty("--look-x",(dx>0?5:-5)+"px");
+    });
+    function endDrag(){
+      if(!drag)return;
+      var wasDrag=moved; drag=null;
+      avatarBig.classList.remove("dragging");
+      avatarBig.style.transform="";
+      if(wasDrag){
+        avatarBig.classList.remove("happy"); void avatarBig.offsetWidth;
+        avatarBig.classList.add("happy");
+        window.__hostParticles(10);
+        window.__hostThought("Wheee!",900);
+        setTimeout(function(){moved=false;},80);
+      }
+    }
+    avatarBig.addEventListener("pointerup",endDrag);
+    avatarBig.addEventListener("pointercancel",endDrag);
+    /* Click tricks, rotating: dance, spin, wave, stretch */
+    var trick=0;
     avatarBig.addEventListener("click",function(){
-      avatarBig.classList.remove("wave");
+      if(moved)return;
+      var tricks=["dance","spin","wave","stretch"];
+      var mood=tricks[trick++%tricks.length];
+      avatarBig.classList.remove("dance","spin","wave","stretch","happy");
       void avatarBig.offsetWidth;
-      avatarBig.classList.add("wave");
+      avatarBig.classList.add(mood);
+      window.__hostParticles(mood==="dance"?20:12);
       if(!busy&&chatLog.children.length){
-        var lines={burger:"That\u2019s the bun. It tickles.",taco:"Careful \u2014 I am structurally a taco.",pizza:"Extra cheese? Bold of you to assume.",bowl:"You found the steam button.",sushi:"A gentle bow in return.",drumstick:"Still warm. Impressive, right?"};
+        var lines={
+          burger:["That\u2019s the bun. It tickles.","Benny, at your service. Name a country \u2014 I dare you.","I have been practicing that spin since breakfast.","Drag me around if you want. I spring back."],
+          taco:["Careful \u2014 I am structurally a taco.","Tilly knows every side of DFW. Test me.","A taco, spinning. Physics said no. I said watch.","Lettuce not waste dinner. Sorry. I had to."],
+          pizza:["Extra cheese? Bold of you to assume.","Pippa. Sit in, take out, delivery \u2014 I arrange it.","That was a full rotation. Wood-fired, obviously.","I am 40 percent crust and 100 percent listening."],
+          bowl:["You found the steam button.","Ned. Seasoning is a serious subject and I am a serious bowl.","The noodles held. Barely.","Steam is just my thinking, visible."],
+          sushi:["A gentle bow in return.","Suki. Calm, precise, and very good at moods.","Even sushi dances, quietly.","Fresh, cold, composed. Unlike Benny."],
+          drumstick:["Still warm. Impressive, right?","Duke. I deliver verdicts and I do not fake cuisines.","Fresh off the smoker and still got moves.","That spin was seasoned."]}
+        ;
+        var set=lines[currentAvatar]||lines.burger;
         busy=true;
-        botSay(lines[currentAvatar],currentAvatar,function(){
+        botSay(set[(trick-1)%set.length],currentAvatar,function(){
           busy=false;
           var step=nextStep();
           if(step)showChips(step);
         });
       }
+    });
+    /* Idle life: winks, looks around, stretches — never spams the chat */
+    if(!reduced)setInterval(function(){
+      if(busy||document.hidden||avatarBig.classList.contains("listening")||avatarBig.classList.contains("dragging"))return;
+      var r=avatarBig.getBoundingClientRect();
+      if(r.bottom<0||r.top>window.innerHeight)return;
+      var acts=["wink","look-around","stretch","wink","look-around","dance"];
+      var act=acts[Math.floor(Math.random()*acts.length)];
+      avatarBig.classList.remove("wink","look-around","stretch","dance");
+      void avatarBig.offsetWidth;
+      avatarBig.classList.add(act);
+      if(act==="stretch")window.__hostThought("Hungry\u2026",1200);
+      setTimeout(function(){avatarBig.classList.remove(act);},1900);
+    },7600);
+  })();
+  /* iOS / mobile keyboard: keep Benny, the last messages, and the
+     composer visible together instead of letting Safari shove the page */
+  (function mobileKeyboard(){
+    var shell=avatarBig.closest(".api-shell");
+    if(!shell||!window.visualViewport)return;
+    function apply(){
+      var vv=window.visualViewport;
+      var open=window.innerWidth<=760&&vv.height<window.innerHeight*.78;
+      shell.style.setProperty("--vvh",Math.round(vv.height)+"px");
+      shell.classList.toggle("keyboard-open",open);
+      if(open)scrollChat();
+    }
+    window.visualViewport.addEventListener("resize",apply);
+    chatInput.addEventListener("focus",function(){
+      if(window.innerWidth>760)return;
+      setTimeout(function(){
+        apply(); scrollChat();
+        chatInput.scrollIntoView({block:"nearest",behavior:"smooth"});
+      },320);
+    });
+    chatInput.addEventListener("blur",function(){
+      setTimeout(function(){shell.classList.remove("keyboard-open");},120);
     });
   })();
   startChat();
@@ -1561,10 +2478,10 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
     function build(){
       var rect=hero.getBoundingClientRect();
       width=Math.max(1,rect.width);height=Math.max(1,rect.height);
-      var dpr=Math.min(window.devicePixelRatio||1,1.75);
+      var dpr=Math.min(window.devicePixelRatio||1,width<700?1.5:1.75);
       canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
       ctx.setTransform(dpr,0,0,dpr,0,0);
-      var count=width<700?58:96;
+      var count=width<700?42:96;
       points=[];
       for(var i=0;i<count;i++){
         var layer=i%3;                       /* 0 far, 1 mid, 2 near */
@@ -1771,7 +2688,7 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
       clearTimeout(resizeTimer);
       resizeTimer=setTimeout(function(){build();draw(performance.now());start();},160);
     },{passive:true});
-    if(finePointer&&!reduceMotion){
+    if(!reduceMotion){
       hero.addEventListener("pointermove",function(event){
         var rect=hero.getBoundingClientRect();
         pointerPx={x:event.clientX-rect.left,y:event.clientY-rect.top};
@@ -1782,6 +2699,11 @@ figure:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:no
         if(trail.length>34)trail.shift();
       },{passive:true});
       hero.addEventListener("pointerleave",function(){pointerActive=false;pointerPx=null;});
+      ["pointerup","pointercancel"].forEach(function(type){
+        hero.addEventListener(type,function(event){
+          if(event.pointerType==="touch"){pointerActive=false;pointerPx=null;}
+        },{passive:true});
+      });
       hero.addEventListener("pointerdown",function(event){
         var rect=hero.getBoundingClientRect();
         var x=event.clientX-rect.left, y=event.clientY-rect.top, now=performance.now();
